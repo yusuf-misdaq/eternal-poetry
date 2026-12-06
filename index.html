@@ -791,6 +791,12 @@
                     <div class="checkbox-grid" id="category-checkboxes"></div>
                 </div>
                 <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="hide-poem-input" style="width: auto;">
+                        Hide this poem from the public site (kept here in admin)
+                    </label>
+                </div>
+                <div class="form-group">
                     <label>
                         <input type="checkbox" id="book-toggle" style="width: auto; margin-right: 0.5rem;">
                         This poem is from a published book
@@ -992,7 +998,7 @@
             
             if (state.specificPoemId) {
                 poem = data.poems.find(function(p) { return p.id === state.specificPoemId; });
-                if (!poem) {
+                if (!poem || poem.hidden) {
                     document.getElementById('poem-display').innerHTML = '<p>Poem not found.</p>';
                     return;
                 }
@@ -1082,7 +1088,7 @@
         }
 
         function getRandomPoem() {
-            var poems = data.poems;
+            var poems = data.poems.filter(function(p) { return !p.hidden; });
             if (state.category) {
                 poems = poems.filter(function(p) {
                     return p.categories.indexOf(state.category) !== -1;
@@ -1257,7 +1263,7 @@
                 var p = data.poems[i];
                 var likeCount = likes['poem_' + p.id] || 0;
                 html += '<div class="poem-list-item">';
-                html += '<div><h3 style="font-weight: 500; margin-bottom: 0.25rem;">' + escapeHtml(p.title) + '</h3>';
+                html += '<div><h3 style="font-weight: 500; margin-bottom: 0.25rem;">' + escapeHtml(p.title) + (p.hidden ? ' <span style="font-size: 0.7rem; color: #fff; background: #999; padding: 0.15rem 0.5rem; border-radius: 3px; font-weight: normal; vertical-align: middle;">HIDDEN</span>' : '') + '</h3>';
                 html += '<p style="font-size: 0.9rem; color: #666;">' + p.categories.join(', ') + '</p>';
                 if (likeCount > 0) {
                     html += '<p style="font-size: 0.85rem; color: #e05; margin-top: 0.25rem;">&#10084; Likes: ' + likeCount + '</p>';
@@ -1327,6 +1333,7 @@
             var author = document.getElementById('author-input').value.trim();
             var dedication = document.getElementById('dedication-input').value.trim();
             var hideDedication = document.getElementById('hide-dedication-input').checked;
+            var hidden = document.getElementById('hide-poem-input').checked;
             var content = document.getElementById('content-input').value.trim();
             var location = document.getElementById('location-input').value.trim();
             var note = document.getElementById('note-input').value.trim(); 
@@ -1358,6 +1365,7 @@
                 author: author,
                 dedication: dedication,
                 hideDedication: hideDedication,
+                hidden: hidden,
                 content: content,
                 location: location,
                 note: note,
@@ -1399,6 +1407,7 @@
             document.getElementById('author-input').value = poem.author;
             document.getElementById('dedication-input').value = poem.dedication || '';
             document.getElementById('hide-dedication-input').checked = !!poem.hideDedication;
+            document.getElementById('hide-poem-input').checked = !!poem.hidden;
             document.getElementById('content-input').value = poem.content;
             document.getElementById('location-input').value = poem.location || '';
             document.getElementById('note-input').value = poem.note || '';
@@ -1440,6 +1449,7 @@
             document.getElementById('author-input').value = 'Yusuf Misdaq';
             document.getElementById('dedication-input').value = '';
             document.getElementById('hide-dedication-input').checked = false;
+            document.getElementById('hide-poem-input').checked = false;
             document.getElementById('content-input').value = '';
             document.getElementById('location-input').value = '';
             document.getElementById('note-input').value = '';
