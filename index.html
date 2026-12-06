@@ -769,6 +769,10 @@
                 <div class="form-group">
                     <label>Dedication (optional, e.g., "FOR MAHJOUBA")</label>
                     <input type="text" id="dedication-input">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; font-weight: normal;">
+                        <input type="checkbox" id="hide-dedication-input" style="width: auto;">
+                        Hide dedication from public view (kept in data, just not shown)
+                    </label>
                 </div>
                 <div class="form-group">
                     <label>Poem Content (paste exactly as you want it to appear)</label>
@@ -1005,7 +1009,7 @@
             var html = '<article>';
             html += '<h2 class="poem-title">' + escapeHtml(poem.title) + '</h2>';
             html += '<p class="poem-author">By <a href="https://en.wikipedia.org/wiki/Y._Misdaq" target="_blank">' + escapeHtml(poem.author).toUpperCase() + '</a></p>';
-            if (poem.dedication) html += '<p style="font-size: 0.80rem; margin-bottom: 1.5rem; text-align: left; color: #666;">' + escapeHtml(poem.dedication) + '</p>';
+            if (poem.dedication && !poem.hideDedication) html += '<p style="font-size: 0.80rem; margin-bottom: 1.5rem; text-align: left; color: #666;">' + escapeHtml(poem.dedication) + '</p>';
             html += '<div class="poem-content">' + escapeHtml(poem.content) + '</div>';
             if (poem.location) html += '<p class="poem-location">' + escapeHtml(poem.location) + '</p>';
             if (poem.note) html += '<p class="poem-note">' + escapeHtml(poem.note) + '</p>';
@@ -1322,6 +1326,7 @@
             var title = document.getElementById('title-input').value.trim();
             var author = document.getElementById('author-input').value.trim();
             var dedication = document.getElementById('dedication-input').value.trim();
+            var hideDedication = document.getElementById('hide-dedication-input').checked;
             var content = document.getElementById('content-input').value.trim();
             var location = document.getElementById('location-input').value.trim();
             var note = document.getElementById('note-input').value.trim(); 
@@ -1352,6 +1357,7 @@
                 title: title,
                 author: author,
                 dedication: dedication,
+                hideDedication: hideDedication,
                 content: content,
                 location: location,
                 note: note,
@@ -1392,6 +1398,7 @@
             document.getElementById('title-input').value = poem.title;
             document.getElementById('author-input').value = poem.author;
             document.getElementById('dedication-input').value = poem.dedication || '';
+            document.getElementById('hide-dedication-input').checked = !!poem.hideDedication;
             document.getElementById('content-input').value = poem.content;
             document.getElementById('location-input').value = poem.location || '';
             document.getElementById('note-input').value = poem.note || '';
@@ -1432,6 +1439,7 @@
             document.getElementById('title-input').value = '';
             document.getElementById('author-input').value = 'Yusuf Misdaq';
             document.getElementById('dedication-input').value = '';
+            document.getElementById('hide-dedication-input').checked = false;
             document.getElementById('content-input').value = '';
             document.getElementById('location-input').value = '';
             document.getElementById('note-input').value = '';
