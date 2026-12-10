@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - The Eternal Poetry Deck</title>
+    <meta name="description" content="The Eternal Poetry Deck: over 200 prompt cards taken from the lines of more than 300 poems by Yusuf Misdaq. No preach, deep reach.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: white;
+            color: #000;
+            line-height: 1.8;
+        }
+
+        header {
+            border-bottom: 1px solid #000;
+            padding: 3rem 2rem;
+            text-align: center;
+            background: #000;
+            color: #fff;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        header:hover { opacity: 0.9; }
+
+        .site-title {
+            font-size: 3rem;
+            letter-spacing: 0.5em;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        .site-title-poetry {
+            color: #000;
+            animation: fadePoetryIn 23s infinite;
+        }
+        @keyframes fadePoetryIn { 0% { opacity: 0; } 100% { opacity: 0.25; } }
+
+        .site-subtitle {
+            font-size: 1.5rem;
+            letter-spacing: 0.3em;
+            margin-bottom: 2rem;
+            color: #fff;
+            animation: fadeEternalInOut 30s infinite;
+        }
+        @keyframes fadeEternalInOut { 0% { opacity: 1; } 53.33% { opacity: 0; } 100% { opacity: 1; } }
+
+        main {
+            max-width: 52rem;
+            margin: 0 auto;
+            padding: 4rem 2rem 2rem;
+        }
+
+        /* ---------- hero ---------- */
+        .hero { text-align: center; margin-bottom: 4rem; }
+        .eyebrow {
+            font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: #777;
+            margin-bottom: 1rem;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-weight: normal;
+            letter-spacing: 0.04em;
+        }
+        .hero .tagline { font-size: 1.25rem; color: #333; margin-bottom: 0.5rem; }
+        .hero .sub { font-size: 1rem; color: #666; max-width: 34rem; margin: 0 auto 2rem; }
+
+        /* ---------- card ---------- */
+        .card-stage { perspective: 1200px; display: flex; flex-direction: column; align-items: center; margin: 2.5rem 0 1rem; }
+        .card {
+            width: 260px;
+            aspect-ratio: 5 / 7;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.7s ease;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+        }
+        .card.flipped { transform: rotateY(180deg); }
+        .face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+        }
+        .back {
+            background:
+                url('deck-back.jpg') center / cover,
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.07) 0 6px, transparent 6px 14px),
+                repeating-linear-gradient(-45deg, rgba(0,0,0,0.18) 0 6px, transparent 6px 14px),
+                #7a2a22;
+            border: 10px solid #FBFAF7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back .plate {
+            background: #FBFAF7;
+            padding: 0.35rem 0.9rem 0.35rem 1.1rem;
+            font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.5em;
+        }
+        .front {
+            background: #FBFAF7;
+            border: 1px solid #ddd;
+            transform: rotateY(180deg);
+            padding: 1.4rem 1.3rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .front .label {
+            font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.18em;
+            color: #777;
+            text-transform: uppercase;
+        }
+        .front .prompt {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+            font-size: 1.15rem;
+            line-height: 1.45;
+            margin: auto 0;
+            color: #111;
+        }
+        .front .poem {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+            font-size: 0.72rem;
+            color: #666;
+            text-align: right;
+        }
+
+        .draw-btn, .cta {
+            display: inline-block;
+            font-family: Georgia, serif;
+            font-size: 1rem;
+            letter-spacing: 0.15em;
+            padding: 0.85rem 2.2rem;
+            background: #000;
+            color: #fff;
+            border: 1px solid #000;
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.25s, color 0.25s;
+        }
+        .draw-btn { background: #fff; color: #000; margin-top: 1.5rem; }
+        .draw-btn:hover { background: #000; color: #fff; }
+        .cta:hover { background: #333; }
+        .cta.off { background: #fff; color: #888; border-color: #bbb; cursor: default; }
+        .cta.off:hover { background: #fff; }
+        .hint { font-size: 0.85rem; color: #888; margin-top: 0.75rem; }
+
+        /* ---------- sections ---------- */
+        section { margin-bottom: 3.5rem; }
+        section h2 {
+            font-size: 1.5rem;
+            font-weight: normal;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+        section p { margin-bottom: 1rem; font-size: 1.1rem; }
+        ul.plain { list-style: none; }
+        ul.plain li { padding: 0.45rem 0; border-bottom: 1px dotted #ccc; font-size: 1.1rem; }
+        ul.plain li:last-child { border-bottom: none; }
+
+        dl.spec { display: grid; grid-template-columns: 9rem 1fr; gap: 0.6rem 1.5rem; font-size: 1.05rem; }
+        dl.spec dt {
+            font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #777;
+            padding-top: 0.25rem;
+        }
+        dl.spec dd { margin: 0; }
+
+        details { border-bottom: 1px dotted #ccc; padding: 0.7rem 0; }
+        details summary { cursor: pointer; font-size: 1.1rem; }
+        details p { margin: 0.6rem 0 0.2rem; color: #333; font-size: 1.05rem; }
+
+        .buy { text-align: center; padding: 2.5rem 1rem; border: 1px solid #000; }
+        .buy h2 { border: none; padding: 0; margin-bottom: 0.5rem; }
+        .buy .price { font-size: 1.3rem; margin-bottom: 1.25rem; }
+        .buy .note { font-size: 0.9rem; color: #777; margin: 1rem 0 0; }
+
+        a { color: inherit; }
+
+        footer {
+            border-top: 1px solid #000;
+            background: #000;
+            color: #fff;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1rem; }
+        .footer-links a { color: #fff; text-decoration: none; }
+        .footer-links a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .site-title { font-size: 1.5rem; letter-spacing: 0.3em; }
+            .hero h1 { font-size: 1.9rem; }
+            main { padding: 3rem 1.25rem 1rem; }
+            dl.spec { grid-template-columns: 1fr; gap: 0.1rem; }
+            dl.spec dd { margin-bottom: 0.8rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+    </style>
+</head>
+<body>
+    <header onclick="window.location.href='index.html'">
+        <h1 class="site-title"><span class="site-title-poetry">P O E T R Y</span></h1>
+        <h2 class="site-subtitle">E T E R N A L</h2>
+    </header>
+
+    <main>
+        <div class="hero">
+            <p class="eyebrow">Shop &nbsp;◆&nbsp; Pre-order</p>
+            <h1>The Eternal Poetry Deck</h1>
+            <p class="tagline">No preach, deep reach.</p>
+            <p class="sub">Over 200 prompt cards, lifted from the lines of more than 300 poems. Draw one. Do it, or don't.</p>
+
+            <div class="card-stage">
+                <button class="card" id="card" type="button" aria-label="Draw a card">
+                    <div class="face back"><span class="plate">DECK</span></div>
+                    <div class="face front" aria-live="polite">
+                        <div class="label">Prompt ◆ Eternal Poetry</div>
+                        <div class="prompt" id="card-prompt"></div>
+                        <div class="poem" id="card-poem"></div>
+                    </div>
+                </button>
+                <button class="draw-btn" id="draw-btn" type="button">DRAW A CARD</button>
+                <p class="hint">These are real cards from the deck. There are over 200 more.</p>
+            </div>
+
+            <div style="margin-top: 2.5rem;">
+                <a class="cta" id="cta-top" href="#order">PRE-ORDER</a>
+            </div>
+        </div>
+
+        <section>
+            <h2>What it is</h2>
+            <p>A deck of cards. Each one holds a single line from one of Yusuf Misdaq's poems, and the name of the poem it came from. Some are instructions. Some are questions. A few are both.</p>
+            <p>Every poem is in the archive on this website, so you can read where your card was born.</p>
+        </section>
+
+        <section>
+            <h2>What it isn't</h2>
+            <p>It isn't astrology. It isn't tarot. It isn't a wellness product and it will not tell you what your card means. It means what it says.</p>
+            <p>The lines come from poems about God, loss, coffee shops, seagulls and the end of the world. Advice creeps in sometimes. It was never the point. The deck doesn't preach. It reaches.</p>
+        </section>
+
+        <section>
+            <h2>Ways to use it</h2>
+            <ul class="plain">
+                <li>Draw one before you start work.</li>
+                <li>Draw one when you are stuck.</li>
+                <li>Draw one when you are not stuck, to see what happens.</li>
+                <li>Deal one to everyone at the table.</li>
+                <li>Put one in a library book.</li>
+                <li>Ignore the card you drew and draw another. This is allowed.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Who it's for</h2>
+            <p>Writers, painters, musicians, designers, cooks, builders, procrastinators. Anyone who makes things, or would like to, and could use an unexpected push in a direction they hadn't considered.</p>
+        </section>
+
+        <section>
+            <h2>The deck</h2>
+            <dl class="spec">
+                <dt>Cards</dt><dd>Over 200 prompts, no two alike</dd>
+                <dt>Front</dt><dd>One prompt, and the poem it came from</dd>
+                <dt>Back</dt><dd>A photograph of an Afghan carpet</dd>
+                <dt>Shape</dt><dd>Playing-card proportions</dd>
+                <dt>Source</dt><dd>More than 300 poems by Yusuf Misdaq</dd>
+                <dt id="spec-price-label" hidden>Price</dt><dd id="spec-price" hidden></dd>
+                <dt id="spec-ship-label" hidden>Shipping</dt><dd id="spec-ship" hidden></dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>The maker</h2>
+            <p>Yusuf Misdaq is a poet, novelist and musician. Nine albums, seven poetry books, three novels, and a poem written most days. He has taught creative writing since 2008. His poetry draws on twenty years on the Sufi path, which is why it is more interested in wonder than in answers.</p>
+            <p><a href="about.html">More about Yusuf</a> &nbsp;·&nbsp; <a href="https://yusufmisdaq.com" target="_blank" rel="noopener noreferrer">yusufmisdaq.com</a></p>
+        </section>
+
+        <section>
+            <h2>Questions</h2>
+            <details>
+                <summary>Is this a spiritual product?</summary>
+                <p>The poems come from a spiritual life. The cards do not ask you to believe anything. Use them with or without a faith, a practice, or a candle.</p>
+            </details>
+            <details>
+                <summary>Do I need to have read the poems?</summary>
+                <p>No. Each card stands on its own. If one catches you, the full poem is in the archive on this site.</p>
+            </details>
+            <details>
+                <summary>What if I don't like my card?</summary>
+                <p>Draw another. Or do the opposite. Or put it on the fridge for a month and see.</p>
+            </details>
+            <details>
+                <summary>Is it a gift?</summary>
+                <p>It makes a good one for anyone who makes things. Or for anyone who should.</p>
+            </details>
+        </section>
+
+        <section id="order" class="buy">
+            <h2>Pre-order</h2>
+            <p class="price" id="buy-price">The Eternal Poetry Deck</p>
+            <a class="cta" id="cta-bottom" href="#order">PRE-ORDER</a>
+            <p class="note" id="buy-note"></p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="donate.html">Donate</a>
+        </div>
+        <p style="font-size: 0.75rem; opacity: 0.7;">© <span id="year"></span> <a href="https://yusufmisdaq.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Yusuf Misdaq</a> - Eternal Poetry. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // ---- EDIT THESE when the pre-order is ready ----
+        var PREORDER_URL = '';   // paste a Stripe Payment Link or other order page here
+        var PRICE        = '';   // e.g. '$24'
+        var SHIPPING     = '';   // e.g. 'Ships in spring 2027. Free US shipping.'
+        // -------------------------------------------------
+
+        var PROMPTS = [
+            ['Collect things and set them free.', 'Der Lebenskünstler'],
+            ['Keep on falling down black caves, alone and with loves.', 'Der Lebenskünstler'],
+            ['Accept that you’re a fake.', 'Der Lebenskünstler'],
+            ['Let’s enable mess.', 'Irvine'],
+            ['Don’t use your mind. Use your eyes!', 'Fasting amongst average Muslims'],
+            ['Say nothing. Nothing needs anything. Be the droplet. Drop everything.', 'Untitled'],
+            ['There’s no stop sign that isn’t secretly a go sign.', 'Airport'],
+            ['Sing free of likes. Sing free. Sing badly. Sing strangely.', 'Conkers'],
+            ['Make the zoo wild again. Let the rain fall in the living room.', 'Wage Slave'],
+            ['Curl a new way, un-calibrated.', 'Sunset Seagull at Sea'],
+            ['Keep on watering, despite what you might think you don’t see.', 'Good']
+        ];
+
+        var card = document.getElementById('card');
+        var promptEl = document.getElementById('card-prompt');
+        var poemEl = document.getElementById('card-poem');
+        var drawBtn = document.getElementById('draw-btn');
+        var last = -1, busy = false;
+
+        function pick() {
+            var i;
+            do { i = Math.floor(Math.random() * PROMPTS.length); } while (i === last && PROMPTS.length > 1);
+            last = i;
+            promptEl.textContent = PROMPTS[i][0];
+            poemEl.textContent = '— ' + PROMPTS[i][1];
+        }
+
+        function draw() {
+            if (busy) return;
+            busy = true;
+            if (card.classList.contains('flipped')) {
+                card.classList.remove('flipped');
+                setTimeout(function () { pick(); card.classList.add('flipped'); busy = false; }, 750);
+            } else {
+                pick();
+                card.classList.add('flipped');
+                setTimeout(function () { busy = false; }, 750);
+            }
+            drawBtn.textContent = 'DRAW ANOTHER';
+        }
+
+        card.addEventListener('click', draw);
+        drawBtn.addEventListener('click', draw);
+
+        // pre-order wiring
+        var ctas = [document.getElementById('cta-top'), document.getElementById('cta-bottom')];
+        var note = document.getElementById('buy-note');
+        if (PREORDER_URL) {
+            ctas.forEach(function (c) { c.href = PREORDER_URL; });
+        } else {
+            ctas.forEach(function (c) {
+                c.textContent = 'PRE-ORDER OPENS SOON';
+                c.classList.add('off');
+                c.removeAttribute('href');
+                c.setAttribute('aria-disabled', 'true');
+            });
+            note.textContent = 'Pre-orders aren’t open yet.';
+        }
+        if (PRICE) {
+            document.getElementById('buy-price').textContent = 'The Eternal Poetry Deck — ' + PRICE;
+            document.getElementById('spec-price-label').hidden = false;
+            var sp = document.getElementById('spec-price'); sp.hidden = false; sp.textContent = PRICE;
+        }
+        if (SHIPPING) {
+            document.getElementById('spec-ship-label').hidden = false;
+            var ss = document.getElementById('spec-ship'); ss.hidden = false; ss.textContent = SHIPPING;
+            if (PREORDER_URL) note.textContent = SHIPPING;
+        }
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
