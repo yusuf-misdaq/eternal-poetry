@@ -86,7 +86,6 @@
             background: none;
             padding: 0;
         }
-        .card.flipped { transform: rotateY(180deg); }
         .face {
             position: absolute;
             inset: 0;
@@ -465,16 +464,25 @@
             poemEl.textContent = '— ' + PROMPTS[i][1];
         }
 
+        // The card always turns the same way (like a revolving door): the angle only ever increases.
+        var angle = 0, showingFront = false;
+        function turn() { angle += 180; card.style.transform = 'rotateY(' + angle + 'deg)'; }
+
         function draw() {
             if (busy) return;
             busy = true;
-            if (card.classList.contains('flipped')) {
-                card.classList.remove('flipped');
-                setTimeout(function () { pick(); card.classList.add('flipped'); busy = false; }, 750);
-            } else {
+            if (!showingFront) {
                 pick();
-                card.classList.add('flipped');
+                turn();
+                showingFront = true;
                 setTimeout(function () { busy = false; }, 750);
+            } else {
+                turn();                                   // carpet side comes round
+                setTimeout(function () {
+                    pick();                               // swap the text while the back is facing us
+                    turn();                               // keep going the same direction
+                    busy = false;
+                }, 750);
             }
             drawBtn.textContent = 'DRAW ANOTHER';
         }
