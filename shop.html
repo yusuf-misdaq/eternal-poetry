@@ -181,6 +181,50 @@
         ul.plain li { padding: 0.45rem 0; border-bottom: 1px dotted #ccc; font-size: 1.1rem; }
         ul.plain li:last-child { border-bottom: none; }
 
+        .diagram { margin: 0 auto 1rem; max-width: 30rem; }
+        .grid-square {
+            aspect-ratio: 1 / 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(3, 1fr);
+            border: 3px solid #000;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: #fff;
+        }
+        .grid-square .cell {
+            position: relative;
+            padding: 2rem 1rem 1rem;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            line-height: 1.35;
+            border-right: 1.5px solid #000;
+            border-bottom: 1.5px solid #000;
+        }
+        .grid-square .cell:nth-child(even) { border-right: none; }
+        .grid-square .cell:nth-last-child(-n+2) { border-bottom: none; }
+        .grid-square .n {
+            position: absolute;
+            top: 0.45rem;
+            left: 0.6rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border: 1.5px solid #000;
+            border-radius: 50%;
+            width: 1.35rem;
+            height: 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .diagram figcaption {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 0.6rem;
+            color: #333;
+        }
+
         dl.spec { display: grid; grid-template-columns: 9rem 1fr; gap: 0.6rem 1.5rem; font-size: 1.05rem; }
         dl.spec dt {
             font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace;
@@ -196,6 +240,7 @@
         details summary {
             cursor: pointer;
             font-size: 1.1rem;
+            font-weight: 600;
             list-style: none;
             display: flex;
             justify-content: space-between;
@@ -235,6 +280,8 @@
         .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1rem; }
         .footer-links a { color: #fff; text-decoration: none; }
         .footer-links a:hover { text-decoration: underline; }
+
+        @media (max-width: 480px) { .grid-square .cell { font-size: 0.82rem; padding: 1.8rem 0.6rem 0.6rem; } }
 
         @media (max-width: 768px) {
             .site-title { font-size: 1.5rem; letter-spacing: 0.3em; }
@@ -292,14 +339,17 @@
 
         <section>
             <h2>Ways to use it</h2>
-            <ul class="plain">
-                <li>Draw one before you start work.</li>
-                <li>Draw one when you are stuck.</li>
-                <li>Draw one when you are not stuck, to see what happens.</li>
-                <li>Deal one to everyone at the table.</li>
-                <li>Put one in a library book.</li>
-                <li>Ignore the card you drew and draw another. This is allowed.</li>
-            </ul>
+            <figure class="diagram">
+                <div class="grid-square">
+                    <div class="cell"><span class="n">1</span>Draw one before you start work.</div>
+                    <div class="cell"><span class="n">2</span>Draw one when you are stuck.</div>
+                    <div class="cell"><span class="n">3</span>Draw one when you are not stuck, to see what happens.</div>
+                    <div class="cell"><span class="n">4</span>Deal one to everyone at the table or gathering.</div>
+                    <div class="cell"><span class="n">5</span>Put one in a library book or slip it in someone's bag as a surprise.</div>
+                    <div class="cell"><span class="n">6</span>Ignore the card you drew and draw another. (Allowed.)</div>
+                </div>
+                <figcaption>Fig. 1 &mdash; Ways to use the deck.</figcaption>
+            </figure>
         </section>
 
         <section>
@@ -323,7 +373,7 @@
         <section>
             <h2>The maker</h2>
             <p>Yusuf Misdaq is a poet, novelist and musician. Nine albums, seven poetry books, three novels, and a poem written most days. He has taught creative writing since 2008. His poetry draws on twenty years on the Sufi path, which is why it is more interested in wonder than in answers.</p>
-            <p><a href="about.html">More about Yusuf</a> &nbsp;·&nbsp; <a href="https://yusufmisdaq.com" target="_blank" rel="noopener noreferrer">yusufmisdaq.com</a></p>
+            <p><a href="https://yusufmisdaq.com" target="_blank" rel="noopener noreferrer">yusufmisdaq.com</a></p>
         </section>
 
         <section>
