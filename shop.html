@@ -193,7 +193,28 @@
         dl.spec dd { margin: 0; }
 
         details { border-bottom: 1px dotted #ccc; padding: 0.7rem 0; }
-        details summary { cursor: pointer; font-size: 1.1rem; }
+        details summary {
+            cursor: pointer;
+            font-size: 1.1rem;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        details summary::-webkit-details-marker { display: none; }
+        details summary::after {
+            content: '';
+            flex: 0 0 auto;
+            width: 0.55rem;
+            height: 0.55rem;
+            border-right: 2px solid #000;
+            border-bottom: 2px solid #000;
+            transform: rotate(45deg);
+            transition: transform 0.25s;
+            margin-top: -0.2rem;
+        }
+        details[open] summary::after { transform: rotate(-135deg); margin-top: 0.2rem; }
         details p { margin: 0.6rem 0 0.2rem; color: #333; font-size: 1.05rem; }
 
         .buy { text-align: center; padding: 2.5rem 1rem; border: 1px solid #000; }
@@ -236,7 +257,7 @@
             <p class="eyebrow">Shop &nbsp;◆&nbsp; Pre-order</p>
             <h1>The Eternal Poetry Deck</h1>
             <p class="tagline">No preach, deep reach.</p>
-            <p class="sub">Over 200 prompt cards, lifted from the lines of more than 300 poems. Draw one. Do it, or don't.</p>
+            <p class="sub">Over 200 prompt cards, lifted from the lines of more than 300 poems.<br>Draw one. Do it, or don't.</p>
 
             <div class="card-stage">
                 <button class="card" id="card" type="button" aria-label="Draw a card">
@@ -258,14 +279,15 @@
 
         <section>
             <h2>What it is</h2>
-            <p>A deck of cards. Each one holds a single line from one of Yusuf Misdaq's poems, and the name of the poem it came from. Some are instructions. Some are questions. A few are both.</p>
-            <p>Every poem is in the archive on this website, so you can read where your card was born.</p>
+            <p>A deck of cards. Each one holds a single line from one of Yusuf Misdaq's poems, and the name of the poem it came from. Some are prompts, some are instructions, some are questions.</p>
+            <p>Every poem exists in the archive on this website, so you can read where your card was born.</p>
         </section>
 
         <section>
             <h2>What it isn't</h2>
-            <p>It isn't astrology. It isn't tarot. It isn't a wellness product and it will not tell you what your card means. It means what it says.</p>
-            <p>The lines come from poems about God, loss, coffee shops, seagulls and the end of the world. Advice creeps in sometimes. It was never the point. The deck doesn't preach. It reaches.</p>
+            <p>It isn't an oracle deck, astrology, or tarot. It isn't a wellness product and it will not tell you what your card means. It means what it says.</p>
+            <p>The lines are taken from the flow of longer poems about God, birds, politics, loss, love, and the end of the world. In such poems, &ldquo;advice&rdquo; creeps in sometimes, but in true poetry giving advice is never the point, just a beautiful side effect of art made with the spirit of &lsquo;for the people&rsquo;.</p>
+            <p>In short, the Eternal Poetry Deck doesn't preach. It reaches.</p>
         </section>
 
         <section>
@@ -306,19 +328,19 @@
 
         <section>
             <h2>Questions</h2>
-            <details>
+            <details name="faq">
                 <summary>Is this a spiritual product?</summary>
-                <p>The poems come from a spiritual life. The cards do not ask you to believe anything. Use them with or without a faith, a practice, or a candle.</p>
+                <p>The poems come from a spiritual life. The cards do not ask you to believe anything. Use them however you like.</p>
             </details>
-            <details>
+            <details name="faq">
                 <summary>Do I need to have read the poems?</summary>
-                <p>No. Each card stands on its own. If one catches you, the full poem is in the archive on this site.</p>
+                <p>No. Each card has been adapted from the poem to stand completely on its own. If one catches your interest or curiosity, hunt down the full poem on this website, a living random archive.</p>
             </details>
-            <details>
+            <details name="faq">
                 <summary>What if I don't like my card?</summary>
-                <p>Draw another. Or do the opposite. Or put it on the fridge for a month and see.</p>
+                <p>Draw another. Or do the opposite. Or put it on the fridge for a month and see. True art is a living force, the words of poetry can be read, comprehended and felt with almost infinite variation.</p>
             </details>
-            <details>
+            <details name="faq">
                 <summary>Is it a gift?</summary>
                 <p>It makes a good one for anyone who makes things. Or for anyone who should.</p>
             </details>
@@ -425,6 +447,14 @@
             var ss = document.getElementById('spec-ship'); ss.hidden = false; ss.textContent = SHIPPING;
             if (PREORDER_URL) note.textContent = SHIPPING;
         }
+
+        // FAQ: keep only one answer open at a time
+        var faqs = document.querySelectorAll('details[name="faq"]');
+        faqs.forEach(function (d) {
+            d.addEventListener('toggle', function () {
+                if (d.open) faqs.forEach(function (o) { if (o !== d) o.open = false; });
+            });
+        });
 
         document.getElementById('year').textContent = new Date().getFullYear();
     </script>
