@@ -53,6 +53,14 @@
             padding: 4rem 2rem 2rem;
         }
 
+
+        /* ---------- product photos ---------- */
+        .hero-photo { margin: 0 auto 3.5rem; max-width: 460px; }
+        .hero-photo img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 30px 60px -28px rgba(0,0,0,0.35); }
+        .photo-wide { margin: 2rem 0 0; }
+        .photo-wide img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: 3px; box-shadow: 0 24px 50px -26px rgba(0,0,0,0.3); }
+        @media (max-width: 768px) { .hero-photo { max-width: 100%; margin-bottom: 2.5rem; } }
+
         /* ---------- hero ---------- */
         .hero { text-align: center; margin-bottom: 4rem; }
         .eyebrow {
@@ -306,6 +314,10 @@
             <p class="tagline">No preach, deep reach.</p>
             <p class="sub">Over 200 prompt cards, lifted from the lines of more than 300 poems.<br>Draw one. Do it, or don't.</p>
 
+            <figure class="hero-photo">
+                <img src="deck-box.jpg" alt="The Eternal Poetry Deck: a cream card box with the title printed in black, in soft window light" width="1024" height="1536" fetchpriority="high">
+            </figure>
+
             <div class="card-stage">
                 <div class="card" id="card" role="button" tabindex="0" aria-label="Draw a card">
                     <div class="face back"><span class="plate">DECK</span></div>
@@ -369,6 +381,9 @@
                 <dt id="spec-price-label" hidden>Price</dt><dd id="spec-price" hidden></dd>
                 <dt id="spec-ship-label" hidden>Shipping</dt><dd id="spec-ship" hidden></dd>
             </dl>
+            <figure class="photo-wide">
+                <img src="deck-box-2.jpg" alt="The Eternal Poetry Deck box in sunlight and shadow" width="1024" height="1536" loading="lazy">
+            </figure>
         </section>
 
         <section>
