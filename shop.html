@@ -80,7 +80,7 @@
             aspect-ratio: 5 / 7;
             position: relative;
             transform-style: preserve-3d;
-            transition: transform 0.7s ease;
+            transition: transform 0.7s ease-in-out;
             cursor: pointer;
             border: none;
             background: none;
@@ -307,14 +307,14 @@
             <p class="sub">Over 200 prompt cards, lifted from the lines of more than 300 poems.<br>Draw one. Do it, or don't.</p>
 
             <div class="card-stage">
-                <button class="card" id="card" type="button" aria-label="Draw a card">
+                <div class="card" id="card" role="button" tabindex="0" aria-label="Draw a card">
                     <div class="face back"><span class="plate">DECK</span></div>
                     <div class="face front" aria-live="polite">
                         <div class="label">Prompt ◆ Eternal Poetry</div>
                         <div class="prompt" id="card-prompt"></div>
                         <div class="poem" id="card-poem"></div>
                     </div>
-                </button>
+                </div>
                 <button class="draw-btn" id="draw-btn" type="button">DRAW A CARD</button>
                 <p class="hint">A sample from the deck. There are over 200 more.</p>
             </div>
@@ -465,29 +465,33 @@
         }
 
         // The card always turns the same way (like a revolving door): the angle only ever increases.
+        // First draw = half turn to the front. Every draw after = ONE smooth full turn; the text is
+        // swapped at the halfway point, when the carpet side is facing us.
         var angle = 0, showingFront = false;
-        function turn() { angle += 180; card.style.transform = 'rotateY(' + angle + 'deg)'; }
+        function spin(deg, ms) {
+            card.style.transitionDuration = ms + 'ms';
+            angle += deg;
+            card.style.transform = 'rotateY(' + angle + 'deg)';
+        }
 
         function draw() {
             if (busy) return;
             busy = true;
             if (!showingFront) {
                 pick();
-                turn();
+                spin(180, 700);
                 showingFront = true;
-                setTimeout(function () { busy = false; }, 750);
+                setTimeout(function () { busy = false; }, 720);
             } else {
-                turn();                                   // carpet side comes round
-                setTimeout(function () {
-                    pick();                               // swap the text while the back is facing us
-                    turn();                               // keep going the same direction
-                    busy = false;
-                }, 750);
+                spin(360, 1300);
+                setTimeout(pick, 650);
+                setTimeout(function () { busy = false; }, 1320);
             }
             drawBtn.textContent = 'DRAW ANOTHER';
         }
 
         card.addEventListener('click', draw);
+        card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); draw(); } });
         drawBtn.addEventListener('click', draw);
 
         // pre-order wiring
