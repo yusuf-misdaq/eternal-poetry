@@ -15,76 +15,66 @@
             line-height: 1.8;
         }
 
-        header {
-            border-bottom: 1px solid #000;
-            padding: 3rem 2rem;
-            text-align: center;
-            background: #000;
-            color: #fff;
-            cursor: pointer;
-            transition: opacity 0.3s;
-        }
-        header:hover { opacity: 0.9; }
+        :root { --bg: #F4F0E8; --ink: #1c1b19; --mute: #77736b; --rule: #d9d3c7; }
+        body { background: var(--bg); color: var(--ink); }
 
-        .site-title {
-            font-size: 3rem;
-            letter-spacing: 0.5em;
-            margin-bottom: 1rem;
-            color: #fff;
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1.1rem clamp(1.25rem, 4vw, 3rem);
+            border-bottom: 1px solid var(--rule);
         }
-        .site-title-poetry {
-            color: #000;
-            animation: fadePoetryIn 23s infinite;
+        .wordmark { text-decoration: none; font-size: 0.95rem; letter-spacing: 0.4em; font-weight: bold; }
+        .wordmark span { font-weight: normal; opacity: 0.55; }
+        .topbar nav { display: flex; gap: 1.8rem; }
+        .topbar nav a {
+            text-decoration: none; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+            font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace; color: var(--mute);
+            padding: 0.3rem 0; border-bottom: 1px solid transparent;
         }
-        @keyframes fadePoetryIn { 0% { opacity: 0; } 100% { opacity: 0.25; } }
-
-        .site-subtitle {
-            font-size: 1.5rem;
-            letter-spacing: 0.3em;
-            margin-bottom: 2rem;
-            color: #fff;
-            animation: fadeEternalInOut 30s infinite;
-        }
-        @keyframes fadeEternalInOut { 0% { opacity: 1; } 53.33% { opacity: 0; } 100% { opacity: 1; } }
+        .topbar nav a:hover, .topbar nav a.on { color: var(--ink); border-bottom-color: var(--ink); }
 
         main {
-            max-width: 52rem;
+            max-width: 70rem;
             margin: 0 auto;
-            padding: 4rem 2rem 2rem;
+            padding: 3.5rem clamp(1.25rem, 4vw, 3rem) 2rem;
         }
 
 
-        /* ---------- product photos ---------- */
-        .hero-photo { margin: 0 auto 3.5rem; max-width: 460px; }
-        .hero-photo img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 30px 60px -28px rgba(0,0,0,0.35); }
-        .photo-wide { margin: 2rem 0 0; }
-        .photo-wide img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: 3px; box-shadow: 0 24px 50px -26px rgba(0,0,0,0.3); }
-        @media (max-width: 768px) { .hero-photo { max-width: 100%; margin-bottom: 2.5rem; } }
-
-        /* ---------- hero ---------- */
-        .hero { text-align: center; margin-bottom: 4rem; }
+        /* ---------- hero: photo left, info + sample card right ---------- */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            gap: clamp(2rem, 5vw, 5rem);
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+        .hero-photo { margin: 0; }
+        .hero-photo img {
+            display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 52%;
+            border-radius: 4px; box-shadow: 0 40px 70px -40px rgba(40,30,10,0.45);
+        }
+        .hero-info { text-align: left; }
         .eyebrow {
             font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace;
-            font-size: 0.75rem;
-            letter-spacing: 0.35em;
-            text-transform: uppercase;
-            color: #777;
-            margin-bottom: 1rem;
+            font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--mute);
+            margin-bottom: 1.1rem;
         }
-        .hero h1 {
-            font-size: 2.6rem;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-            font-weight: normal;
-            letter-spacing: 0.04em;
+        .hero h1 { font-size: clamp(2.2rem, 4vw, 3.3rem); line-height: 1.1; margin-bottom: 1rem; font-weight: normal; letter-spacing: 0.01em; }
+        .hero .tagline { font-size: 1.3rem; font-style: italic; color: #3a3833; margin-bottom: 0.9rem; }
+        .hero .sub { font-size: 1.02rem; color: var(--mute); max-width: 30rem; margin: 0 0 2rem; line-height: 1.7; }
+
+        .try {
+            display: flex; align-items: center; gap: 2rem;
+            padding: 1.6rem; background: rgba(255,255,255,0.55); border: 1px solid var(--rule); border-radius: 6px;
         }
-        .hero .tagline { font-size: 1.25rem; color: #333; margin-bottom: 0.5rem; }
-        .hero .sub { font-size: 1rem; color: #666; max-width: 34rem; margin: 0 auto 2rem; }
+        .try .controls { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+        .try .label { font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mute); margin-bottom: 0.4rem; }
+        .cta-row { margin-top: 1.6rem; display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
 
         /* ---------- card ---------- */
-        .card-stage { perspective: 1200px; display: flex; flex-direction: column; align-items: center; margin: 2.5rem 0 1rem; }
+        .card-stage { perspective: 1200px; flex: 0 0 auto; }
         .card {
-            width: 260px;
+            width: 200px;
             aspect-ratio: 5 / 7;
             position: relative;
             transform-style: preserve-3d;
@@ -125,29 +115,29 @@
             background: #FBFAF7;
             border: 1px solid #ddd;
             transform: rotateY(180deg);
-            padding: 1.4rem 1.3rem 1.2rem;
+            padding: 1.1rem 1rem 1rem;
             display: flex;
             flex-direction: column;
             text-align: left;
         }
         .front .label {
             font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace;
-            font-size: 0.6rem;
-            letter-spacing: 0.18em;
+            font-size: 0.52rem;
+            letter-spacing: 0.16em;
             color: #777;
             text-transform: uppercase;
         }
         .front .prompt {
             font-family: Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-            font-size: 1.15rem;
-            line-height: 1.45;
+            font-size: 0.95rem;
+            line-height: 1.42;
             margin: auto 0;
             color: #111;
             white-space: pre-line;
         }
         .front .poem {
             font-family: Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-            font-size: 0.72rem;
+            font-size: 0.62rem;
             color: #666;
             text-align: right;
         }
@@ -158,29 +148,29 @@
             font-size: 1rem;
             letter-spacing: 0.15em;
             padding: 0.85rem 2.2rem;
-            background: #000;
+            background: var(--ink);
             color: #fff;
-            border: 1px solid #000;
+            border: 1px solid var(--ink);
             border-radius: 4px;
             text-decoration: none;
             cursor: pointer;
             transition: background 0.25s, color 0.25s;
         }
-        .draw-btn { background: #fff; color: #000; margin-top: 1.5rem; }
-        .draw-btn:hover { background: #000; color: #fff; }
+        .draw-btn { white-space: nowrap; background: transparent; color: var(--ink); margin-top: 0.4rem; padding: 0.75rem 1.5rem; font-size: 0.9rem; }
+        .draw-btn:hover { background: var(--ink); color: #fff; }
         .cta:hover { background: #333; }
         .cta.off { background: #fff; color: #888; border-color: #bbb; cursor: default; }
         .cta.off:hover { background: #fff; }
-        .hint { font-size: 0.85rem; color: #888; margin-top: 0.75rem; }
+        .hint { font-size: 0.85rem; color: var(--mute); margin-top: 0.6rem; line-height: 1.5; max-width: 13rem; }
 
         /* ---------- sections ---------- */
-        section { margin-bottom: 3.5rem; }
+        section { margin: 0 auto 4rem; max-width: 44rem; }
         section h2 {
             font-size: 1.5rem;
             font-weight: normal;
             letter-spacing: 0.18em;
             text-transform: uppercase;
-            border-bottom: 1px solid #000;
+            border-bottom: 1px solid var(--ink);
             padding-bottom: 0.5rem;
             margin-bottom: 1.25rem;
         }
@@ -233,6 +223,10 @@
             color: #333;
         }
 
+        .deck-row { display: grid; grid-template-columns: 1fr 15rem; gap: 2.5rem; align-items: start; }
+        .deck-row dl.spec { grid-template-columns: 7rem 1fr; }
+        .deck-row .photo-wide { margin: 0; }
+        .deck-row .photo-wide img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; box-shadow: 0 30px 50px -34px rgba(40,30,10,0.45); }
         dl.spec { display: grid; grid-template-columns: 9rem 1fr; gap: 0.6rem 1.5rem; font-size: 1.05rem; }
         dl.spec dt {
             font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace;
@@ -270,31 +264,29 @@
         details[open] summary::after { transform: rotate(-135deg); margin-top: 0.2rem; }
         details p { margin: 0.6rem 0 0.2rem; color: #333; font-size: 1.05rem; }
 
-        .buy { text-align: center; padding: 2.5rem 1rem; border: 1px solid #000; }
+        .buy { text-align: center; padding: 3rem 1rem; border: 1px solid var(--ink); background: rgba(255,255,255,0.5); }
         .buy h2 { border: none; padding: 0; margin-bottom: 0.5rem; }
         .buy .price { font-size: 1.3rem; margin-bottom: 1.25rem; }
         .buy .note { font-size: 0.9rem; color: #777; margin: 1rem 0 0; }
 
         a { color: inherit; }
 
-        footer {
-            border-top: 1px solid #000;
-            background: #000;
-            color: #fff;
-            padding: 2rem;
-            text-align: center;
-            margin-top: 4rem;
-        }
+        footer { border-top: 1px solid var(--rule); color: var(--mute); padding: 2.5rem 2rem; text-align: center; margin-top: 2rem; }
         .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1rem; }
-        .footer-links a { color: #fff; text-decoration: none; }
+        .footer-links a { color: var(--ink); text-decoration: none; font-size: 0.9rem; }
         .footer-links a:hover { text-decoration: underline; }
 
+        @media (max-width: 520px) { .try { flex-direction: column; align-items: center; text-align: center; } .try .controls { align-items: center; } .hint { max-width: none; } .topbar nav a:first-child { display: none; } }
         @media (max-width: 480px) { .grid-square .cell { font-size: 0.82rem; padding: 1.8rem 0.6rem 0.6rem; } }
 
         @media (max-width: 768px) {
-            .site-title { font-size: 1.5rem; letter-spacing: 0.3em; }
-            .hero h1 { font-size: 1.9rem; }
-            main { padding: 3rem 1.25rem 1rem; }
+            .hero { grid-template-columns: 1fr; gap: 2rem; margin-bottom: 4rem; }
+            .hero-photo img { aspect-ratio: 1 / 1; }
+            .deck-row { grid-template-columns: 1fr; }
+            .deck-row .photo-wide img { aspect-ratio: 1 / 1; }
+            .topbar nav { gap: 1rem; }
+            .wordmark { font-size: 0.8rem; letter-spacing: 0.28em; }
+            main { padding-top: 1.5rem; }
             dl.spec { grid-template-columns: 1fr; gap: 0.1rem; }
             dl.spec dd { margin-bottom: 0.8rem; }
         }
@@ -302,37 +294,49 @@
     </style>
 </head>
 <body>
-    <header onclick="window.location.href='index.html'">
-        <h1 class="site-title"><span class="site-title-poetry">P O E T R Y</span></h1>
-        <h2 class="site-subtitle">E T E R N A L</h2>
+    <header class="topbar">
+        <a class="wordmark" href="index.html">ETERNAL <span>POETRY</span></a>
+        <nav>
+            <a href="index.html">Poems</a>
+            <a href="about.html">About</a>
+            <a href="shop.html" class="on">Shop</a>
+            <a href="donate.html">Donate</a>
+        </nav>
     </header>
 
     <main>
         <div class="hero">
-            <p class="eyebrow">Shop &nbsp;◆&nbsp; Pre-order</p>
-            <h1>The Eternal Poetry Deck</h1>
-            <p class="tagline">No preach, deep reach.</p>
-            <p class="sub">Over 200 prompt cards, lifted from the lines of more than 300 poems.<br>Draw one. Do it, or don't.</p>
-
             <figure class="hero-photo">
                 <img src="deck-box.jpg" alt="The Eternal Poetry Deck: a cream card box with the title printed in black, in soft window light" width="1024" height="1536" fetchpriority="high">
             </figure>
 
-            <div class="card-stage">
-                <div class="card" id="card" role="button" tabindex="0" aria-label="Draw a card">
-                    <div class="face back"><span class="plate">DECK</span></div>
-                    <div class="face front" aria-live="polite">
-                        <div class="label">Prompt ◆ Eternal Poetry</div>
-                        <div class="prompt" id="card-prompt"></div>
-                        <div class="poem" id="card-poem"></div>
+            <div class="hero-info">
+                <p class="eyebrow">Shop &nbsp;◆&nbsp; Pre-order</p>
+                <h1>The Eternal Poetry Deck</h1>
+                <p class="tagline">No preach, deep reach.</p>
+                <p class="sub">Over 200 prompt cards, lifted from the lines of more than 300 poems.<br>Draw one. Do it, or don't.</p>
+
+                <div class="try">
+                    <div class="card-stage">
+                        <div class="card" id="card" role="button" tabindex="0" aria-label="Draw a card">
+                            <div class="face back"><span class="plate">DECK</span></div>
+                            <div class="face front" aria-live="polite">
+                                <div class="label">Prompt ◆ Eternal Poetry</div>
+                                <div class="prompt" id="card-prompt"></div>
+                                <div class="poem" id="card-poem"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <div class="label">Try a card</div>
+                        <button class="draw-btn" id="draw-btn" type="button">DRAW A CARD</button>
+                        <p class="hint">A sample from the deck. There are over 200 more.</p>
                     </div>
                 </div>
-                <button class="draw-btn" id="draw-btn" type="button">DRAW A CARD</button>
-                <p class="hint">A sample from the deck. There are over 200 more.</p>
-            </div>
 
-            <div style="margin-top: 2.5rem;">
-                <a class="cta" id="cta-top" href="#order">PRE-ORDER</a>
+                <div class="cta-row">
+                    <a class="cta" id="cta-top" href="#order">PRE-ORDER</a>
+                </div>
             </div>
         </div>
 
@@ -372,6 +376,7 @@
 
         <section>
             <h2>The deck</h2>
+            <div class="deck-row">
             <dl class="spec">
                 <dt>Cards</dt><dd>Over 200 prompts, no two alike</dd>
                 <dt>Front</dt><dd>One prompt, and the poem it came from</dd>
@@ -384,6 +389,7 @@
             <figure class="photo-wide">
                 <img src="deck-box-2.jpg" alt="The Eternal Poetry Deck box in sunlight and shadow" width="1024" height="1536" loading="lazy">
             </figure>
+            </div>
         </section>
 
         <section>
@@ -427,7 +433,7 @@
             <a href="shop.html">Shop</a>
             <a href="donate.html">Donate</a>
         </div>
-        <p style="font-size: 0.75rem; opacity: 0.7;">© <span id="year"></span> <a href="https://yusufmisdaq.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Yusuf Misdaq</a> - Eternal Poetry. All rights reserved.</p>
+        <p style="font-size: 0.75rem;">© <span id="year"></span> <a href="https://yusufmisdaq.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Yusuf Misdaq</a> - Eternal Poetry. All rights reserved.</p>
     </footer>
 
     <script>
