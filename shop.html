@@ -53,6 +53,12 @@
             display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 52%;
             border-radius: 4px; box-shadow: 0 40px 70px -40px rgba(40,30,10,0.45);
         }
+        .jump { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.6rem; margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid var(--ink); }
+        .jump-label { font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mute); }
+        .jump a { font-weight: bold; font-size: 1.02rem; text-decoration: none; border-bottom: 2px solid var(--ink); padding-bottom: 1px; }
+        .jump a:hover { background: var(--ink); color: #fff; }
+        html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .hero-info { text-align: left; }
         .eyebrow {
             font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace;
@@ -308,13 +314,19 @@
         <div class="hero">
             <figure class="hero-photo">
                 <img src="deck-box.jpg" alt="The Eternal Poetry Deck: a cream card box with the title printed in black, in soft window light" width="1024" height="1536" fetchpriority="high">
+                <nav class="jump" aria-label="More about the deck">
+                    <span class="jump-label">Read on &darr;</span>
+                    <a href="#what-it-is">What it is</a>
+                    <a href="#what-it-isnt">What it isn't</a>
+                    <a href="#who-its-for">Who it's for</a>
+                </nav>
             </figure>
 
             <div class="hero-info">
                 <p class="eyebrow">Shop &nbsp;◆&nbsp; Pre-order</p>
                 <h1>The Eternal Poetry Deck</h1>
                 <p class="tagline">No preach, deep reach.</p>
-                <p class="sub">Over 200 prompt cards, lifted from the lines of more than 300 poems.<br>Draw one. Do it, or don't.</p>
+                <p class="sub">Over 200 prompt cards, lifted from the lines of 300+ poems.<br>Draw one. Do it, or don't.</p>
 
                 <div class="try">
                     <div class="card-stage">
@@ -340,14 +352,14 @@
             </div>
         </div>
 
-        <section>
+        <section id="what-it-is">
             <h2>What it is</h2>
             <p>A deck of cards. Each one holds a single line (or two) from one of Yusuf Misdaq's poems, and the name of the poem it came from. Some are prompts, some are instructions, some are questions.</p>
             <p>They are gifts for the inner-world.</p>
             <p>Every poem exists in the archive on this website, so you can read where your card was born.</p>
         </section>
 
-        <section>
+        <section id="what-it-isnt">
             <h2>What it isn't</h2>
             <p>It isn't an oracle deck, astrology, or tarot. It isn't a wellness product and it will not tell you what your card means. It means what it says.</p>
             <p>The lines are taken from the flow of longer poems about God, birds, politics, loss, love, and the end of the world. In such poems, &ldquo;advice&rdquo; creeps in sometimes, but in true poetry giving advice is never the point, just a beautiful side effect of art made with the spirit of &lsquo;for the people&rsquo;.</p>
@@ -369,7 +381,7 @@
             </figure>
         </section>
 
-        <section>
+        <section id="who-its-for">
             <h2>Who it's for</h2>
             <p>Writers, painters, musicians, designers, cooks, builders, procrastinators. Anyone who makes things, or would like to, and could use an unexpected push in a direction they hadn't considered.</p>
         </section>
