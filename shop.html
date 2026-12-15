@@ -57,6 +57,9 @@
         .jump-label { font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mute); }
         .jump a { font-weight: normal; font-size: 1.02rem; text-decoration: none; border-bottom: 2px solid var(--ink); padding-bottom: 1px; }
         .jump a:hover { background: var(--ink); color: #fff; }
+        .jump a.jump-label { font-weight: normal; border-bottom: 0; padding-bottom: 0; font-size: 0.68rem; }
+        .jump a.jump-label:hover { background: none; color: var(--ink); }
+        @media (max-width: 768px) { .jump a:not(.jump-label) { display: none; } .jump { justify-content: center; border-top: 0; margin-top: 1rem; padding-top: 0; } .jump a.jump-label { font-size: 0.85rem; padding: 0.7rem 1.4rem; border: 1px solid var(--ink); border-radius: 4px; } .jump a.jump-label:hover { background: var(--ink); color: #fff; } }
         html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .hero-info { text-align: left; }
@@ -316,7 +319,7 @@
             <figure class="hero-photo">
                 <img src="deck-box.jpg" alt="The Eternal Poetry Deck: a cream card box with the title printed in black, in soft window light" width="1024" height="1536" fetchpriority="high">
                 <nav class="jump" aria-label="More about the deck">
-                    <span class="jump-label">Read on &darr;</span>
+                    <a class="jump-label" href="#what-it-is">Read on &darr;</a>
                     <a href="#what-it-is">What it is</a>
                     <a href="#what-it-isnt">What it isn't</a>
                     <a href="#who-its-for">Who it's for</a>
