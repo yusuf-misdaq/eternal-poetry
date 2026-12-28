@@ -1,0 +1,277 @@
+(function () {
+  var root = document.getElementById('use-cards');
+  if (!root) return;
+  var baseSlot = root.querySelector('.use-base');
+  var readEl = root.querySelector('.use-read');
+  var nextBtn = root.querySelector('.use-next');
+  var capEl = root.querySelector('.use-cap');
+  var PENCIL = '#444', RED = '#d3241f';
+
+  // ---- card data (lines as laid out on the card; words are numbered across lines) ----
+  var CARDS = [
+    { n: 40, pt: 'Parade Perplex', lines: ['Craft a pattern', 'from randomness.', '(parsings and', 'delimiters applied', 'haphazardly)'],
+      reads: [
+        { show: [0, 9], hands: [
+            { n: 2, fw: 12, tip: [0, 'r', 8, 0] },
+            { n: 3, fw: 25, tip: [3, 'l', -3, 'line', 8] }] },
+        { squares: 2, pencilHand: true },
+        { chars: { 2: [1], 4: [3], 7: [4, 5, 6] }, bold: true,
+          notes: [{ x: 24, y: 262, w: 200, s: 25, r: -2, t: 'admit what?\nto who?' }] }
+      ] },
+    { n: 68, pt: 'mmm, healing!', lines: ['Come now,', 'have of my', 'healing blood.'],
+      reads: [
+        { marks: [{ t: 'ul', a: 5, b: 6 }],
+          notes: [{ x: 22, y: 226, w: 206, s: 16.5, r: -1, lh: 1.02, t: 'Healing blood =\n"my family?"\n"mum?"\n"my unborn child/ren?"\n"my gifts? what r my gifts??"' }] },
+        { hide: [2, 3, 4], hands: [{ n: 1, fw: 21, tip: [2, 'l', -3, 0] }] },
+        { hide: [0, 1, 3, 4, 5], hands: [
+            { n: 1, fw: 18, tip: [1, 'r', -2, 0], rot: 125 },
+            { n: 1, fw: 18, tip: [4, 'r', -16, 0], rot: 140 }] },
+        { notes: [{ x: 22, y: 228, w: 206, s: 17, r: -1, lh: 1.02, t: 'who is talking to who? Is someone asking me this, who could that be? What are they really saying? Or should I be saying this to someone?' }] }
+      ] },
+    { n: 124, pt: 'Integrity', lines: ['Fall back into me.', 'Take your root', 'within me and stay', 'there blooming.'],
+      reads: [
+        { show: [11, 12], hands: [{ n: 3, fw: 25, tip: [0, 'l', -3, 'line', 7] }],
+          notes: [{ x: 22, y: 38, w: 210, s: 19, r: -4, mk: 1, t: 'WHERE IS HERE?' }, { x: 66, y: 78, w: 150, s: 21, r: -3, t: 'where do I bloom?' }] },
+        { show: [0, 1, 6, 11], hands: [
+            { n: 1, fw: 21, tip: [2, 'l', -3, 0] },
+            { n: 1, fw: 21, tip: [5, 'r', 3, 0], flip: 1 },
+            { n: 1, fw: 21, tip: [7, 'l', -3, 0] },
+            { n: 1, fw: 21, tip: [12, 'l', -3, 0] }] },
+        { show: [4, 10], hands: [
+            { n: 1, fw: 21, tip: [0, 'l', -3, 0] },
+            { n: 1, fw: 21, tip: [5, 'l', -3, 0] },
+            { n: 1, fw: 21, tip: [9, 'r', 3, 0], flip: 1 },
+            { n: 1, fw: 21, tip: [11, 'l', -3, 0] }],
+          notes: [{ x: 22, y: 238, w: 208, s: 14.5, r: -1, lh: 1.0, t: "take what, stay where? can you take/receive while u r staying still? what is it that you can take/get/receive while staying still that you can't take any other way?" }] }
+      ] },
+    { n: 'x1', pt: 'Untitled (Say nothing)', lines: ['Say nothing.', 'Nothing needs anything.', 'Be the droplet.', 'Drop everything.'],
+      reads: [
+        { show: [5, 6, 7], hands: [
+            { n: 2, fw: 25, tip: [0, 'l', -3, 'line', 2] },
+            { n: 1, fw: 25, tip: [8, 'l', -3, 0] }],
+          marks: [{ t: 'circle', a: 7, b: 7 }],
+          notes: [{ x: 22, y: 244, w: 206, s: 20, r: -1, t: 'what is a droplet\nwhen it is alone?' }] },
+        { show: [0, 1, 8, 9], hands: [{ n: 2, fw: 25, tip: [2, 'l', -3, 'line', 5] }],
+          notes: [{ x: 22, y: 246, w: 206, s: 21, r: -1, t: 'say nothing =\ndrop everything?' }] },
+        { marks: [{ t: 'strike', a: 2, b: 4 }],
+          notes: [{ x: 22, y: 240, w: 206, s: 18, r: -1, lh: 1.02, t: 'when did I last say nothing and nothing happened? what did I think would?' }] }
+      ] },
+    { n: 'x2', pt: 'Blind eye', lines: ['Hold onto lint.', "Maybe there's hope", 'inside this dust.'],
+      reads: [
+        { show: [5, 8], hands: [
+            { n: 1, fw: 21, tip: [0, 'l', -3, 0] },
+            { n: 1, fw: 21, tip: [4, 'r', 3, 0], flip: 1 },
+            { n: 1, fw: 21, tip: [7, 'r', 3, 0], flip: 1 }],
+          notes: [{ x: 22, y: 236, w: 206, s: 22, r: -2, t: 'what is my dust?' }] },
+        { marks: [{ t: 'circle', a: 0, b: 2, red: 1 }],
+          notes: [{ x: 22, y: 40, w: 210, s: 18, r: -3, mk: 1, t: 'WHAT AM I HOLDING?' },
+                  { x: 22, y: 236, w: 206, s: 18, r: -1, lh: 1.02, t: "the dryer. grandma's coat pocket. things nobody keeps. what do I keep?" }] },
+        { show: [0, 5], hands: [
+            { n: 1, fw: 21, tip: [1, 'l', -3, 0] },
+            { n: 1, fw: 21, tip: [4, 'r', 3, 0], flip: 1 },
+            { n: 1, fw: 21, tip: [6, 'l', -3, 0] }],
+          notes: [{ x: 22, y: 240, w: 206, s: 21, r: -1, t: 'can u hold hope??\nlike a thing. in a hand.' }] }
+      ] }
+  ];
+
+  // ---- helpers ----
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+
+  function cardHTML(def, rd, rects) {
+    var show = rd.show ? rd.show.reduce(function (o, i) { o[i] = 1; return o; }, {}) : null;
+    var hide = rd.hide ? rd.hide.reduce(function (o, i) { o[i] = 1; return o; }, {}) : {};
+    var chars = rd.chars || null;
+    var wi = 0, html = '';
+    def.lines.forEach(function (ln) {
+      var parts = ln.split(' ');
+      html += '<p>' + parts.map(function (w, k) {
+        var i = wi++, cls = 'w', inner;
+        var hidden = (show && !show[i] && !(chars && chars[i])) || hide[i];
+        if (chars && !chars[i] && rd.chars) hidden = true;
+        if (chars && chars[i]) {
+          inner = w.split('').map(function (c, ci) {
+            var on = chars[i].indexOf(ci) > -1;
+            return '<span class="c' + (on ? '' : ' hid') + '">' + (on && rd.bold ? '<b>' + esc(c) + '</b>' : esc(c)) + '</span>';
+          }).join('');
+        } else inner = esc(w);
+        return '<span class="' + cls + (hidden ? ' hid' : '') + '" data-i="' + i + '">' + inner + '</span>' + (k < parts.length - 1 ? ' ' : '');
+      }).join('') + '</p>';
+    });
+    return html;
+  }
+
+  // hand drawing: tip at (0,0) pointing left; arm extends to +x
+  function handSVG(h) {
+    var n = h.n, fw = h.fw, T = n * fw, len = h.len || 104;
+    var skin = '#ecd5bd', ink = '#3a2c22', s = '';
+    var palmH = T + 2;
+    // arm + sleeve
+    s += '<rect x="' + (len + 40) + '" y="' + (-palmH / 2 + 2) + '" width="420" height="' + (palmH - 4) + '" fill="' + skin + '" stroke="' + ink + '" stroke-width="1.2"/>';
+    s += '<rect x="' + (len + 150) + '" y="' + (-palmH / 2 - 5) + '" width="420" height="' + (palmH + 10) + '" rx="3" fill="#25231f"/>';
+    // palm
+    s += '<rect x="' + (len - 22) + '" y="' + (-palmH / 2) + '" width="80" height="' + palmH + '" rx="' + Math.min(18, palmH / 2) + '" fill="' + skin + '" stroke="' + ink + '" stroke-width="1.2"/>';
+    // thumb
+    if (false) {
+      var ty = palmH / 2 - 2;
+      s += '<path d="M' + (len + 4) + ',' + ty + ' q-8,' + (fw * 0.9) + ' -34,' + (fw * 0.95) + ' q-9,0 -9,-7 q0,-6 8,-9 l22,-8 z" fill="' + skin + '" stroke="' + ink + '" stroke-width="1.2" stroke-linejoin="round"/>';
+    }
+    // fingers (staggered lengths)
+    var lens = [0.94, 1, 0.96, 0.82];
+    for (var i = 0; i < n; i++) {
+      var L = len * lens[(i + (n > 2 ? 0 : 1)) % 4];
+      var y = -T / 2 + i * fw;
+      s += '<rect x="' + (len - L) + '" y="' + (y + 0.6) + '" width="' + (L + 6) + '" height="' + (fw - 1.2) + '" rx="' + ((fw - 1.2) / 2) + '" fill="' + skin + '" stroke="' + ink + '" stroke-width="1.2"/>';
+      s += '<ellipse cx="' + (len - L + fw * 0.46) + '" cy="' + (y + fw / 2) + '" rx="' + (fw * 0.3) + '" ry="' + (fw * 0.26) + '" fill="#f6e6d6" opacity=".85"/>';
+    }
+    return s;
+  }
+  function pencilSVG() {
+    return '<g>' +
+      '<polygon points="0,0 34,-5 34,5" fill="#e4c48e" stroke="#3a2c22" stroke-width="1"/>' +
+      '<polygon points="0,0 9,-1.6 9,1.6" fill="#2a2a2a"/>' +
+      '<rect x="34" y="-5.5" width="120" height="11" fill="#e8b21a" stroke="#3a2c22" stroke-width="1"/>' +
+      '<rect x="34" y="-1.6" width="120" height="3" fill="#f6d36a"/>' +
+      '<rect x="154" y="-5.5" width="12" height="11" fill="#b9b9b5" stroke="#3a2c22" stroke-width="1"/>' +
+      '<rect x="166" y="-5.5" width="12" height="11" rx="3" fill="#d98b8b" stroke="#3a2c22" stroke-width="1"/></g>';
+  }
+
+  function squaresSVG(x0, y0) {
+    var out = '', x = x0, i, k;
+    seed = 11;
+    for (i = 0; i < 4; i++) {
+      var sz = 10, j = i * i * 0.9 + (i ? 0.8 : 0);
+      var pts = [[0, 0], [sz, 0], [sz, sz], [0, sz], [0, 0]].map(function (p, q) {
+        var jx = q === 4 ? 0 : (rnd() - .5) * 2 * j, jy = q === 4 ? 0 : (rnd() - .5) * 2 * j;
+        return [p[0] + jx, p[1] + jy];
+      });
+      pts[4] = [pts[0][0] + (i ? (rnd() - .5) * 2 : 0), pts[0][1] + (i ? (rnd() - .5) * 2 : 0)];
+      var rot = i ? (rnd() - .5) * 2 * i * 14 : 0;
+      out += '<path transform="translate(' + x + ',' + y0 + ') rotate(' + rot + ' 5 5)" d="M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L') + '" fill="none" stroke="#333" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>';
+      x += 15 + i * 0.5;
+    }
+    return { svg: out, endX: x };
+  }
+
+  function wob(x1, x2, y, amp) {
+    var d = 'M' + x1 + ',' + y, x = x1, st = 14;
+    while (x < x2) { x = Math.min(x + st, x2); d += ' L' + x.toFixed(1) + ',' + (y + (rnd() - .5) * amp).toFixed(1); }
+    return d;
+  }
+
+  // build one card element (scale 1 space)
+  function buildCard(def, rd, rects) {
+    var el = document.createElement('div');
+    el.className = 'uc';
+    el.innerHTML = '<div class="lab">Eternal Poetry</div><div class="pr"><div class="tx">' + cardHTML(def, rd) + '</div></div><div class="pt">' + esc(def.pt) + '</div>';
+    var ov = '', notes = '';
+    function P(w, side, dx, dy) {
+      var r = rects[w];
+      var y = (dy === 'line') ? 0 : r.cy + (dy || 0);
+      return { x: (side === 'l' ? r.l : r.r) + dx, y: y, r: r };
+    }
+    (rd.hands || []).forEach(function (h) {
+      var t = h.tip, w = t[0], pos = P(w, t[1], t[2], t[3]);
+      if (t[3] === 'line') { // centre between line of word w and line of word t[4]
+        pos.y = (rects[w].cy + rects[t[4]].cy) / 2;
+      }
+      var sc = h.flip ? 'scale(-1,1)' : '';
+      var rot = h.rot ? 'rotate(' + h.rot + ')' : '';
+      ov += '<g class="hand" transform="translate(' + pos.x.toFixed(1) + ',' + pos.y.toFixed(1) + ') ' + rot + ' ' + sc + '">' + handSVG(h) + '</g>';
+    });
+    if (rd.squares) {
+      var r2 = rects[2], sq = squaresSVG(r2.r + 7, r2.cy - 5);
+      ov += sq.svg;
+      ov += '<g class="hand" transform="translate(' + (sq.endX + 2) + ',' + (r2.cy + 2) + ') rotate(28)"><g>' + pencilSVG() + '</g><g transform="translate(70,0)">' + handSVG({ n: 2, fw: 11, len: 70 }) + '</g></g>';
+    }
+    (rd.marks || []).forEach(function (m) {
+      var a = rects[m.a], b = rects[m.b], col = m.red ? RED : PENCIL;
+      seed = 3 + m.a;
+      if (m.t === 'ul') {
+        ov += '<path d="' + wob(a.l - 2, b.r + 3, a.b + 1, 2.2) + '" fill="none" stroke="' + col + '" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>';
+        ov += '<path d="' + wob(a.l + 4, b.r - 6, a.b + 4.5, 2.2) + '" fill="none" stroke="' + col + '" stroke-width="1.2" stroke-linecap="round" opacity=".75"/>';
+      } else if (m.t === 'strike') {
+        var ln = [rects[m.a], rects[m.b]]; // strike whole line spanning words a..b
+        ov += '<path d="' + wob(a.l - 3, b.r + 3, a.cy + 1, 2) + '" fill="none" stroke="' + col + '" stroke-width="1.7" stroke-linecap="round" opacity=".9"/>';
+        ov += '<path d="' + wob(a.l, b.r, a.cy + 4, 2) + '" fill="none" stroke="' + col + '" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>';
+      } else if (m.t === 'circle') {
+        var cx = (a.l + b.r) / 2, cy = (a.t + a.b) / 2, rx = (b.r - a.l) / 2 + 9, ry = (a.b - a.t) / 2 + 3;
+        var d = 'M' + (cx - rx * 0.2) + ',' + (cy - ry);
+        d += ' C' + (cx + rx * 1.1) + ',' + (cy - ry * 1.15) + ' ' + (cx + rx * 1.15) + ',' + (cy + ry * 1.2) + ' ' + (cx) + ',' + (cy + ry * 1.05);
+        d += ' C' + (cx - rx * 1.2) + ',' + (cy + ry * 1.0) + ' ' + (cx - rx * 1.2) + ',' + (cy - ry * 1.2) + ' ' + (cx + rx * 0.35) + ',' + (cy - ry * 1.12);
+        ov += '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + (m.red ? 2.4 : 1.5) + '" stroke-linecap="round" opacity=".92"/>';
+      }
+    });
+    (rd.notes || []).forEach(function (n) {
+      notes += '<div class="note' + (n.mk ? ' mk' : '') + '" style="left:' + n.x + 'px;top:' + n.y + 'px;width:' + n.w + 'px;font-size:' + n.s + 'px;' + (n.lh ? 'line-height:' + n.lh + ';' : '') + 'transform:rotate(' + (n.r || 0) + 'deg)">' + esc(n.t) + '</div>';
+    });
+    el.insertAdjacentHTML('beforeend', '<svg class="ov" viewBox="0 0 250 350">' + ov + '</svg>' + notes);
+    return el;
+  }
+
+  function measure(def) {
+    var tmp = document.createElement('div');
+    tmp.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden';
+    var c = document.createElement('div'); c.className = 'uc';
+    c.innerHTML = '<div class="lab">Eternal Poetry</div><div class="pr"><div class="tx">' + cardHTML(def, {}) + '</div></div><div class="pt">' + esc(def.pt) + '</div>';
+    tmp.appendChild(c); document.body.appendChild(tmp);
+    var cr = c.getBoundingClientRect(), out = [];
+    c.querySelectorAll('.w').forEach(function (w) {
+      var r = w.getBoundingClientRect(), tr = w.parentNode.getBoundingClientRect();
+      out.push({ l: r.left - cr.left, r: r.right - cr.left, t: tr.top - cr.top, b: tr.bottom - cr.top, cy: (tr.top + tr.bottom) / 2 - cr.top });
+    });
+    document.body.removeChild(tmp);
+    return out;
+  }
+
+  var cur = 0, open = false, busy = false;
+
+  function renderBase() {
+    var def = CARDS[cur];
+    baseSlot.innerHTML = '';
+    baseSlot.appendChild(buildCard(def, {}, measure(def)));
+    baseSlot.classList.remove('swap'); void baseSlot.offsetWidth; baseSlot.classList.add('swap');
+  }
+  function renderReads() {
+    var def = CARDS[cur], rects = measure(def);
+    readEl.innerHTML = '';
+    var rots = [-1.6, 1.2, -0.8, 1.6];
+    def.reads.forEach(function (rd, i) {
+      var slot = document.createElement('div');
+      slot.className = 'rd-slot';
+      slot.style.setProperty('--r', rots[i % 4] + 'deg');
+      slot.appendChild(buildCard(def, rd, rects));
+      readEl.appendChild(slot);
+    });
+  }
+  function setOpen(v) {
+    open = v; readEl.classList.toggle('open', v);
+    baseSlot.setAttribute('aria-expanded', v ? 'true' : 'false');
+    nextBtn.hidden = !v;
+    capEl.textContent = v ? 'Same card, read differently' : 'Click the card';
+  }
+  function go(step) {
+    if (busy) return; busy = true;
+    readEl.classList.remove('open');
+    setTimeout(function () {
+      cur = (cur + step + CARDS.length) % CARDS.length;
+      renderBase(); renderReads();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { readEl.classList.add('open'); busy = false; }); });
+    }, 380);
+  }
+  function toggle() {
+    if (busy) return;
+    if (!open) { setOpen(true); } else { go(1); }
+  }
+
+  baseSlot.addEventListener('click', toggle);
+  baseSlot.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  nextBtn.addEventListener('click', function () { go(1); });
+
+  var ready = Promise.all(['16px Inter', '10px "IBM Plex Mono"', '20px Caveat', '600 20px Caveat', '20px "Permanent Marker"'].map(function (f) { return document.fonts.load(f); }));
+  ready.catch(function () {}).then(function () { return document.fonts.ready; }).then(function () {
+    renderBase(); renderReads(); setOpen(false);
+    window.__useCards = { go: go, set: function (i) { cur = i; renderBase(); renderReads(); }, open: function () { setOpen(true); } };
+  });
+})();

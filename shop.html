@@ -302,6 +302,7 @@
         }
         @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
     </style>
+    <link rel="stylesheet" href="use-cards.css">
 </head>
 <body>
     <header class="topbar">
@@ -385,29 +386,26 @@
             </figure>
         </section>
 
+        <section class="use" id="how-to-read">
+            <h2>One card, many readings</h2>
+            <p>A card doesn't tell you what to do. Here is one way people read the same line.</p>
+            <div class="stone" id="use-cards">
+                <div class="use-grid">
+                    <div class="use-left">
+                        <div class="use-cap">Click the card</div>
+                        <div class="uc-slot use-base" role="button" tabindex="0" aria-label="Show ways to read this card" aria-expanded="false"></div>
+                        <button class="use-next" type="button" hidden>Next card &rarr;</button>
+                    </div>
+                    <div class="use-read" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
         <section id="who-its-for">
             <h2>Who it's for</h2>
             <p>Writers, painters, musicians, designers, cooks, builders, procrastinators. Anyone who makes things, or would like to, and could use an unexpected push in a direction they hadn't considered.</p>
             <p>The type of person who appreciates a friend who stops them in their tracks and makes them reflect on aspects of themselves they were unconscious of.</p>
             <p>Someone who isn’t afraid of taking direction. You don’t need to be told exactly what to do — you’re not a robot — but you do respect boldness, and you’re open to the possibility that there is meaning and wisdom in life’s most mundane moments.</p>
-        </section>
-
-        <section>
-            <h2>The deck</h2>
-            <div class="deck-row">
-            <dl class="spec">
-                <dt>Cards</dt><dd>Over 200 prompts, no two alike</dd>
-                <dt>Front</dt><dd>One prompt, and the poem it came from</dd>
-                <dt>Back</dt><dd>A photograph of an Afghan carpet</dd>
-                <dt>Shape</dt><dd>Playing-card proportions</dd>
-                <dt>Source</dt><dd>More than 300 poems by Yusuf Misdaq</dd>
-                <dt id="spec-price-label" hidden>Price</dt><dd id="spec-price" hidden></dd>
-                <dt id="spec-ship-label" hidden>Shipping</dt><dd id="spec-ship" hidden></dd>
-            </dl>
-            <figure class="photo-wide">
-                <img src="deck-box-2.jpg" alt="The Eternal Poetry Deck box in sunlight and shadow" width="1024" height="1536" loading="lazy">
-            </figure>
-            </div>
         </section>
 
         <section>
@@ -439,6 +437,8 @@
         <section id="order" class="buy">
             <h2>Pre-order</h2>
             <p class="price" id="buy-price">The Eternal Poetry Deck</p>
+            <p class="specline">Over 200 cards, each with a prompt and the poem it came from. Playing-card size. The back is a photograph of an Afghan carpet.</p>
+            <dl class="spec" hidden><dt id="spec-price-label" hidden>Price</dt><dd id="spec-price" hidden></dd><dt id="spec-ship-label" hidden>Shipping</dt><dd id="spec-ship" hidden></dd></dl>
             <a class="cta" id="cta-bottom" href="#order">PRE-ORDER</a>
             <p class="note" id="buy-note"></p>
         </section>
@@ -454,6 +454,7 @@
         <p style="font-size: 0.75rem;">© <span id="year"></span> <a href="https://yusufmisdaq.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Yusuf Misdaq</a> - Eternal Poetry. All rights reserved.</p>
     </footer>
 
+    <script src="use-cards.js" defer></script>
     <script>
         // ---- EDIT THESE when the pre-order is ready ----
         var PREORDER_URL = '';   // paste a Stripe Payment Link or other order page here
