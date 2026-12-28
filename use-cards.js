@@ -28,8 +28,8 @@
     { n: 124, pt: 'Integrity', fs: 12.6, lh: 33, lines: ['Fall back into me. Take your', 'root within me and stay', 'there blooming.'],
       reads: [
         { tile: 'w1', show: [11, 12], ghost: true,
-          svg: '<path d="M16,92 C50,87 90,81 140,72" fill="none" stroke="#d9344a" stroke-width="2.6" stroke-linecap="round"/>',
-          notes: [{ x: 14, y: 44, w: 230, s: 26, r: -8, mk: 2, t: 'WHERE IS HERE?' }, { x: 146, y: 74, w: 96, s: 18, r: -10, lh: 1.0, t: 'where do\nI bloom?' }] },
+          svg: '<path d="M16,66 C50,62 90,57 134,50" fill="none" stroke="#d9344a" stroke-width="2.4" stroke-linecap="round"/>',
+          notes: [{ x: 16, y: 38, w: 230, s: 21, r: -5, mk: 2, t: 'WHERE IS HERE?' }, { x: 26, y: 76, w: 200, s: 18, r: -2, lh: 1.0, t: 'where do I bloom?' }] },
         { tile: 'w2', show: [0, 1, 6, 11], ghost: true },
         { tile: 'w3', show: [4, 10], ghost: true,
           notes: [{ x: 22, y: 232, w: 210, s: 16.5, r: -3, lh: 1.0, t: "take what, stay where? can you take/receive while u r staying still? what is it that you can take/get/receive while staying still that you can't take any other way?" }] }
