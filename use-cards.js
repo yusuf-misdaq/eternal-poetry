@@ -9,14 +9,12 @@
 
   // ---- card data (lines as laid out on the card; words are numbered across lines) ----
   var CARDS = [
-    { n: 40, pt: 'Parade Perplex', lines: ['Craft a pattern', 'from randomness.', '(parsings and', 'delimiters applied', 'haphazardly)'],
+    { n: 40, pt: 'Parade Perplex', fs: 13.2, lh: 23, lines: ['Craft a pattern', 'from randomness. (parsings', 'and delimiters applied', 'haphazardly)'],
       reads: [
-        { show: [0, 9], hands: [
-            { n: 2, fw: 12, tip: [0, 'r', 8, 0] },
-            { n: 3, fw: 25, tip: [3, 'l', -3, 'line', 8] }] },
-        { squares: 2, pencilHand: true },
-        { chars: { 2: [1], 4: [3], 7: [4, 5, 6] }, bold: true,
-          notes: [{ x: 24, y: 262, w: 200, s: 25, r: -2, t: 'admit what?\nto who?' }] }
+        { tile: 'z1', show: [0, 9] },
+        { tile: 'z2', squares: 5 },
+        { tile: 'z3', chars: { 2: [1], 4: [3], 7: [4, 5, 6] }, bold: true, ghost: true,
+          notes: [{ x: 138, y: 256, w: 104, s: 19, r: -3, t: 'admit what?\nto who?' }] }
       ] },
     { n: 68, pt: 'mmm, healing!', lines: ['Come now,', 'have of my', 'healing blood.'],
       reads: [
@@ -74,7 +72,15 @@
       ] }
   ];
 
+  // photo tiles: mock-up coordinates (tile-local px); card box inside the tile; hand cut-out
+  var TILES = {
+    z1: { w: 597, h: 640, card: [48, 43, 365, 557], img: 'hands/t1.webp', anchor: [78, 322] },
+    z2: { w: 585, h: 631, card: [45, 15, 385, 549], img: 'hands/t2.webp', anchor: [433, 243] },
+    z3: { w: 562, h: 631, card: [0, 12, 365, 548], img: 'hands/t3.webp' }
+  };
+
   // ---- helpers ----
+  function txStyle(def) { return def.fs ? ' style="font-size:' + def.fs + 'px;line-height:' + (def.lh || Math.round(def.fs * 1.5)) + 'px"' : ''; }
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   var seed = 7;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -88,15 +94,15 @@
       var parts = ln.split(' ');
       html += '<p>' + parts.map(function (w, k) {
         var i = wi++, cls = 'w', inner;
-        var hidden = (show && !show[i] && !(chars && chars[i])) || hide[i];
+        var hidden = (show && !show[i] && !(chars && chars[i])) || hide[i], HC = rd.ghost ? 'ghost' : 'hid';
         if (chars && !chars[i] && rd.chars) hidden = true;
         if (chars && chars[i]) {
           inner = w.split('').map(function (c, ci) {
             var on = chars[i].indexOf(ci) > -1;
-            return '<span class="c' + (on ? '' : ' hid') + '">' + (on && rd.bold ? '<b>' + esc(c) + '</b>' : esc(c)) + '</span>';
+            return '<span class="c' + (on ? '' : ' ' + HC) + '">' + (on && rd.bold ? '<b>' + esc(c) + '</b>' : esc(c)) + '</span>';
           }).join('');
         } else inner = esc(w);
-        return '<span class="' + cls + (hidden ? ' hid' : '') + '" data-i="' + i + '">' + inner + '</span>' + (k < parts.length - 1 ? ' ' : '');
+        return '<span class="' + cls + (hidden ? ' ' + HC : '') + '" data-i="' + i + '">' + inner + '</span>' + (k < parts.length - 1 ? ' ' : '');
       }).join('') + '</p>';
     });
     return html;
@@ -137,11 +143,11 @@
       '<rect x="166" y="-5.5" width="12" height="11" rx="3" fill="#d98b8b" stroke="#3a2c22" stroke-width="1"/></g>';
   }
 
-  function squaresSVG(x0, y0) {
+  function squaresSVG(x0, y0, cnt) {
     var out = '', x = x0, i, k;
     seed = 11;
-    for (i = 0; i < 4; i++) {
-      var sz = 10, j = i * i * 0.9 + (i ? 0.8 : 0);
+    for (i = 0; i < (cnt || 4); i++) {
+      var sz = cnt > 4 ? 10 : 10, j = i * i * 0.9 + (i ? 0.8 : 0);
       var pts = [[0, 0], [sz, 0], [sz, sz], [0, sz], [0, 0]].map(function (p, q) {
         var jx = q === 4 ? 0 : (rnd() - .5) * 2 * j, jy = q === 4 ? 0 : (rnd() - .5) * 2 * j;
         return [p[0] + jx, p[1] + jy];
@@ -149,7 +155,7 @@
       pts[4] = [pts[0][0] + (i ? (rnd() - .5) * 2 : 0), pts[0][1] + (i ? (rnd() - .5) * 2 : 0)];
       var rot = i ? (rnd() - .5) * 2 * i * 14 : 0;
       out += '<path transform="translate(' + x + ',' + y0 + ') rotate(' + rot + ' 5 5)" d="M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L') + '" fill="none" stroke="#333" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>';
-      x += 15 + i * 0.5;
+      x += (cnt > 4 ? 14 : 15) + i * 0.4;
     }
     return { svg: out, endX: x };
   }
@@ -164,7 +170,7 @@
   function buildCard(def, rd, rects) {
     var el = document.createElement('div');
     el.className = 'uc';
-    el.innerHTML = '<div class="lab">Eternal Poetry</div><div class="pr"><div class="tx">' + cardHTML(def, rd) + '</div></div><div class="pt">' + esc(def.pt) + '</div>';
+    el.innerHTML = '<div class="lab">Eternal Poetry</div><div class="pr"><div class="tx"' + txStyle(def) + '>' + cardHTML(def, rd) + '</div></div><div class="pt">' + esc(def.pt) + '</div>';
     var ov = '', notes = '';
     function P(w, side, dx, dy) {
       var r = rects[w];
@@ -180,10 +186,14 @@
       var rot = h.rot ? 'rotate(' + h.rot + ')' : '';
       ov += '<g class="hand" transform="translate(' + pos.x.toFixed(1) + ',' + pos.y.toFixed(1) + ') ' + rot + ' ' + sc + '">' + handSVG(h) + '</g>';
     });
-    if (rd.squares) {
+    if (rd.squares && !rd.tile) {
       var r2 = rects[2], sq = squaresSVG(r2.r + 7, r2.cy - 5);
       ov += sq.svg;
       ov += '<g class="hand" transform="translate(' + (sq.endX + 2) + ',' + (r2.cy + 2) + ') rotate(28)"><g>' + pencilSVG() + '</g><g transform="translate(70,0)">' + handSVG({ n: 2, fw: 11, len: 70 }) + '</g></g>';
+    }
+    if (rd.squares && rd.tile) {
+      var rq = rects[2], sq2 = squaresSVG(rq.r + 8, rq.cy - 5, rd.squares);
+      ov += sq2.svg; el._tipEnd = { x: sq2.endX, y: rq.cy + 2 };
     }
     (rd.marks || []).forEach(function (m) {
       var a = rects[m.a], b = rects[m.b], col = m.red ? RED : PENCIL;
@@ -210,11 +220,34 @@
     return el;
   }
 
+  function buildTile(def, rd, rects, s, panelW, idx) {
+    var T = TILES[rd.tile], kc = T.card[2] / 250;
+    var outer = document.createElement('div');
+    outer.className = 'rtile'; outer.style.width = Math.round(T.w * s) + 'px'; outer.style.height = Math.round(T.h * s) + 'px';
+    var inn = document.createElement('div');
+    inn.className = 'tin';
+    inn.style.cssText = 'width:' + T.w + 'px;height:' + T.h + 'px;transform:scale(' + s + ');background-size:' + Math.round(Math.max(panelW / s, Math.max(T.w, T.h) + 300)) + 'px;background-position:' + (-(idx * 90 + 20)) + 'px ' + (-(idx * 70 + 20)) + 'px';
+    var card = buildCard(def, rd, rects);
+    var cLeft = T.card[0], cTop = T.card[1] + (T.card[3] - 350 * kc) / 2;
+    var Pt = null;
+    if (rd.tile === 'z1') { var wl = rects[3]; Pt = [wl.l - 2, wl.cy + 6]; }
+    else if (rd.tile === 'z2' && card._tipEnd) Pt = [card._tipEnd.x + 2, card._tipEnd.y];
+    if (Pt) { cLeft = T.anchor[0] - Pt[0] * kc; cTop = T.anchor[1] - Pt[1] * kc; }
+    card.style.left = cLeft + 'px'; card.style.top = cTop + 'px'; card.style.transform = 'scale(' + kc + ')';
+    inn.appendChild(card);
+    var img = new Image();
+    img.className = 'thand'; img.alt = ''; img.src = T.img; img.width = T.w; img.height = T.h;
+    img.style.left = '0px'; img.style.top = '0px';
+    inn.appendChild(img);
+    outer.appendChild(inn);
+    return outer;
+  }
+
   function measure(def) {
     var tmp = document.createElement('div');
     tmp.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden';
     var c = document.createElement('div'); c.className = 'uc';
-    c.innerHTML = '<div class="lab">Eternal Poetry</div><div class="pr"><div class="tx">' + cardHTML(def, {}) + '</div></div><div class="pt">' + esc(def.pt) + '</div>';
+    c.innerHTML = '<div class="lab">Eternal Poetry</div><div class="pr"><div class="tx"' + txStyle(def) + '>' + cardHTML(def, {}) + '</div></div><div class="pt">' + esc(def.pt) + '</div>';
     tmp.appendChild(c); document.body.appendChild(tmp);
     var cr = c.getBoundingClientRect(), out = [];
     c.querySelectorAll('.w').forEach(function (w) {
@@ -237,11 +270,14 @@
     var def = CARDS[cur], rects = measure(def);
     readEl.innerHTML = '';
     var rots = [-1.6, 1.2, -0.8, 1.6];
+    var cw = readEl.clientWidth || 700, narrow = window.innerWidth <= 900;
+    var ts = narrow ? Math.min(0.56, (window.innerWidth - 70) / 597) : Math.min(0.56, (cw - 46) / 1182);
+    var panelW = root.clientWidth || 1100;
     def.reads.forEach(function (rd, i) {
       var slot = document.createElement('div');
       slot.className = 'rd-slot';
-      slot.style.setProperty('--r', rots[i % 4] + 'deg');
-      slot.appendChild(buildCard(def, rd, rects));
+      if (rd.tile) slot.appendChild(buildTile(def, rd, rects, ts, panelW, i)); else slot.appendChild(buildCard(def, rd, rects));
+      if (rd.tile) slot.classList.add('is-tile');
       readEl.appendChild(slot);
     });
   }
