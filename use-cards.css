@@ -66,7 +66,8 @@
 .tin { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #cdc3b3 url(table.jpg) 0 0 / 1800px; }
 .tin .uc { box-shadow: 0 10px 22px -8px rgba(40,25,5,.55), 0 2px 4px rgba(40,25,5,.3); }
 .tin .thand { position: absolute; max-width: none; filter: drop-shadow(0 10px 10px rgba(40,25,5,.4)); pointer-events: none; }
-.uc .tx .w.ghost, .uc .tx .c.ghost { opacity: .1; }
+.uc .tx .w.ghost, .uc .tx .c.ghost { color: #b9b9b6; }
+.uc .note.mk2 { font-family: Caveat, cursive; font-weight: 600; color: #d9344a; line-height: 1; text-transform: uppercase; }
 @media (prefers-reduced-motion: reduce) { .rd-slot, .use-base .uc { transition: none !important; animation: none !important; } }
 
 @media (max-width: 900px) {

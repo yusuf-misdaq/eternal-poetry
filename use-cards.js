@@ -25,21 +25,14 @@
         { tile: 'y4',
           notes: [{ x: 22, y: 212, w: 212, s: 17.5, r: -4, lh: 1.04, t: 'who is talking to who? Is someone asking me this, who could that be? What are they really saying? Or should I be saying this to someone?' }] }
       ] },
-    { n: 124, pt: 'Integrity', lines: ['Fall back into me.', 'Take your root', 'within me and stay', 'there blooming.'],
+    { n: 124, pt: 'Integrity', fs: 12.6, lh: 33, lines: ['Fall back into me. Take your', 'root within me and stay', 'there blooming.'],
       reads: [
-        { show: [11, 12], hands: [{ n: 3, fw: 25, tip: [0, 'l', -3, 'line', 7] }],
-          notes: [{ x: 22, y: 38, w: 210, s: 19, r: -4, mk: 1, t: 'WHERE IS HERE?' }, { x: 66, y: 78, w: 150, s: 21, r: -3, t: 'where do I bloom?' }] },
-        { show: [0, 1, 6, 11], hands: [
-            { n: 1, fw: 21, tip: [2, 'l', -3, 0] },
-            { n: 1, fw: 21, tip: [5, 'r', 3, 0], flip: 1 },
-            { n: 1, fw: 21, tip: [7, 'l', -3, 0] },
-            { n: 1, fw: 21, tip: [12, 'l', -3, 0] }] },
-        { show: [4, 10], hands: [
-            { n: 1, fw: 21, tip: [0, 'l', -3, 0] },
-            { n: 1, fw: 21, tip: [5, 'l', -3, 0] },
-            { n: 1, fw: 21, tip: [9, 'r', 3, 0], flip: 1 },
-            { n: 1, fw: 21, tip: [11, 'l', -3, 0] }],
-          notes: [{ x: 22, y: 238, w: 208, s: 14.5, r: -1, lh: 1.0, t: "take what, stay where? can you take/receive while u r staying still? what is it that you can take/get/receive while staying still that you can't take any other way?" }] }
+        { tile: 'w1', show: [11, 12], ghost: true,
+          svg: '<path d="M16,92 C50,87 90,81 140,72" fill="none" stroke="#d9344a" stroke-width="2.6" stroke-linecap="round"/>',
+          notes: [{ x: 14, y: 44, w: 230, s: 26, r: -8, mk: 2, t: 'WHERE IS HERE?' }, { x: 146, y: 74, w: 96, s: 18, r: -10, lh: 1.0, t: 'where do\nI bloom?' }] },
+        { tile: 'w2', show: [0, 1, 6, 11], ghost: true },
+        { tile: 'w3', show: [4, 10], ghost: true,
+          notes: [{ x: 22, y: 232, w: 210, s: 16.5, r: -3, lh: 1.0, t: "take what, stay where? can you take/receive while u r staying still? what is it that you can take/get/receive while staying still that you can't take any other way?" }] }
       ] },
     { n: 'x1', pt: 'Untitled (Say nothing)', lines: ['Say nothing.', 'Nothing needs anything.', 'Be the droplet.', 'Drop everything.'],
       reads: [
@@ -79,7 +72,10 @@
     y1: { w: 625, h: 625, card: [138, 30, 392, 558] },
     y2: { w: 629, h: 625, card: [95, 30, 392, 558], img: 'hands/h68a.webp', anchor: [262, 292] },
     y3: { w: 625, h: 629, card: [-3, 20, 392, 558], img: 'hands/h68b.webp', anchor: [172, 230] },
-    y4: { w: 629, h: 629, card: [93, 25, 402, 568] }
+    y4: { w: 629, h: 629, card: [93, 25, 402, 568] },
+    w1: { w: 625, h: 625, card: [125, 25, 405, 570], img: 'hands/h124a.webp', anchor: [150, 298] },
+    w2: { w: 629, h: 625, card: [102, 22, 408, 573], img: 'hands/h124b.webp', anchor: [247, 274] },
+    w3: { w: 625, h: 629, card: [122, 23, 430, 570] }
   };
 
   // ---- helpers ----
@@ -198,6 +194,7 @@
       var rq = rects[2], sq2 = squaresSVG(rq.r + 8, rq.cy - 5, rd.squares);
       ov += sq2.svg; el._tipEnd = { x: sq2.endX, y: rq.cy + 2 };
     }
+    if (rd.svg) ov += rd.svg;
     (rd.marks || []).forEach(function (m) {
       var a = rects[m.a], b = rects[m.b], col = m.red ? RED : PENCIL;
       seed = 3 + m.a;
@@ -219,7 +216,7 @@
       }
     });
     (rd.notes || []).forEach(function (n) {
-      notes += '<div class="note' + (n.mk ? ' mk' : '') + '" style="left:' + n.x + 'px;top:' + n.y + 'px;width:' + n.w + 'px;font-size:' + n.s + 'px;' + (n.lh ? 'line-height:' + n.lh + ';' : '') + 'transform:rotate(' + (n.r || 0) + 'deg)">' + esc(n.t) + '</div>';
+      notes += '<div class="note' + (n.mk ? (n.mk === 2 ? ' mk2' : ' mk') : '') + '" style="left:' + n.x + 'px;top:' + n.y + 'px;width:' + n.w + 'px;font-size:' + n.s + 'px;' + (n.lh ? 'line-height:' + n.lh + ';' : '') + 'transform:rotate(' + (n.r || 0) + 'deg)">' + esc(n.t) + '</div>';
     });
     el.insertAdjacentHTML('beforeend', '<svg class="ov" viewBox="0 0 250 350">' + ov + '</svg>' + notes);
     return el;
@@ -236,6 +233,8 @@
     var cLeft = T.card[0], cTop = T.card[1] + (T.card[3] - 350 * kc) / 2;
     var Pt = null;
     if (rd.tile === 'z1') { var wl = rects[3]; Pt = [wl.l - 2, wl.cy + 6]; }
+    else if (rd.tile === 'w1') Pt = [rects[0].l - 2, rects[0].cy];
+    else if (rd.tile === 'w2') Pt = [rects[2].l + 5, rects[0].cy];
     else if (rd.tile === 'y2') { var hv = rects[2]; Pt = [hv.l + 12, hv.cy]; }
     else if (rd.tile === 'y3') { var hv3 = rects[2]; Pt = [(hv3.l + hv3.r) / 2, hv3.cy]; }
     else if (rd.tile === 'z2' && card._tipEnd) Pt = [card._tipEnd.x + 2, card._tipEnd.y];
