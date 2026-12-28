@@ -34,19 +34,28 @@
         { tile: 'w3', show: [4, 10], ghost: true,
           notes: [{ x: 22, y: 232, w: 210, s: 16.5, r: -3, lh: 1.0, t: "take what, stay where? can you take/receive while u r staying still? what is it that you can take/get/receive while staying still that you can't take any other way?" }] }
       ] }
-    ,{ n: 'x1', pt: 'Untitled (Say nothing)', fs: 14.5, lh: 31, top: 1, lines: ['Say nothing.', 'Nothing needs anything.', 'Be the droplet.', 'Drop everything.'],
+    ,{ n: 13, pt: 'Waking Up', fs: 13.2, lh: 31, top: 1, lines: ['Believe in what barely seems', 'possible. Let your life', 'lean toward it.'],
       reads: [
-        { tile: 'p1', show: [0, 1, 2, 3, 4], ghost: true, ptf: function (r) { return [r[5].l - 4, r[5].cy]; }, anchor: [135, 222] },
-        { tile: 'p2', show: [0, 1], ghost: true, ptf: function (r) { return [r[2].l - 4, r[2].cy]; }, anchor: [125, 212] },
-        { tile: 'p4', marks: [{ t: 'strike', a: 2, b: 4, ink: 1 }],
-          pen: { x: 24, y: 214, s: 19, lh: 1.05, lines: ['when did I last say nothing', 'and nothing happened?'] } }
+        { tile: 'p1', show: [9, 10], blank: [11], ghost: true, ptf: function (r) { return [r[0].l - 4, r[0].cy]; }, anchor: [135, 257],
+          notes: [
+            { x: 10, y: 20, w: 90, s: 96, r: -12, qm: 1, t: '?' }, { x: 62, y: 70, w: 70, s: 70, r: 9, qm: 1, t: '?' },
+            { x: 118, y: 14, w: 90, s: 110, r: -6, qm: 1, t: '?' }, { x: 176, y: 62, w: 80, s: 84, r: 14, qm: 1, t: '?' },
+            { x: 30, y: 150, w: 90, s: 100, r: -9, qm: 1, t: '?' }, { x: 100, y: 120, w: 90, s: 120, r: 6, qm: 1, t: '?' },
+            { x: 170, y: 150, w: 80, s: 96, r: -14, qm: 1, t: '?' }, { x: 76, y: 200, w: 80, s: 70, r: 10, qm: 1, t: '?' }] },
+        { tile: 'p3', show: [0, 1, 7, 8], ghost: true, ptf: function (r) { return [(r[0].l + r[1].r) / 2, r[0].cy]; }, anchor: [86, 92] }
       ] },
-    { n: 'x2', pt: 'Blind eye', fs: 14.5, lh: 31, top: 1, lines: ['Hold onto lint.', "Maybe there's hope", 'inside this dust.'],
+    { n: 102, pt: 'Der Lebenskünstler', fs: 16, lh: 31, top: 1, lines: ['Co-operate with everybody.'],
       reads: [
-        { tile: 'p3', show: [5, 8], ghost: true, ptf: function (r) { return [(r[5].l + r[5].r) / 2, r[5].cy]; }, anchor: [395, 335] },
-        { tile: 'p4', marks: [{ t: 'circle', a: 0, b: 2, ink: 1 }],
-          pen: { x: 24, y: 186, s: 20, lh: 1.05, lines: ['what am I holding?', 'my pocket. my fist.'] } },
-        { tile: 'p1', show: [0, 1, 2], ghost: true, ptf: function (r) { return [r[3].l - 4, r[3].cy]; }, anchor: [135, 218] }
+        { tile: 'pl', notes: [{ x: 22, y: 118, w: 214, s: 19, r: -2, lh: 1.08, t: 'What about Jim?\nI hate Jim so much.\nHow do I cooperate with Jim?\nWhat constitutes "cooperation?"' }] },
+        { tile: 'p4b', show: [0], boldw: [0], ghost: true,
+          pen: { x: 22, y: 100, s: 14.5, lh: 1.02, lines: ['operating together ...', "Operate = 'go about my", "day-to-day business?'", "Or 'go about my private affairs'", '', 'Can I bring any other people', 'into my day to day business?', 'Who? What would that help?', '', '....CO-OPERATE, RUN TOGETHER...', 'BUT SHOULD I GO SOLO????'] } }
+      ] },
+    { n: 133, pt: 'Twenty three', fs: 15, lh: 28, top: 1, lines: ['Blaze the sidewalks.', 'Change the path.', 'Revivify thought.'],
+      reads: [
+        { tile: 'pl', marks: [{ t: 'ul', a: 2, b: 2 }, { t: 'ul', a: 6, b: 6 }],
+          notes: [{ x: 22, y: 162, w: 214, s: 19, r: -2, lh: 1.06, t: '"Revivify"?? = Refresh,\nrevamp, re-jig...' }, { x: 22, y: 212, w: 214, s: 19, r: -2, lh: 1.06, t: '"Sidewalk"? = A small place\nbeside machines made for\nhuman beings to walk/exist.' }] },
+        { tile: 'p4b', marks: [{ t: 'circle', a: 0, b: 0, ink: 1 }],
+          pen: { x: 22, y: 160, s: 12.8, lh: 1.0, lines: ['"Blaze"? illuminate or', 'destroy? Or "change..."', '', 'WHEN WAS THE LAST TIME I', 'TOOK A DIFFERENT ROUTE?', 'And thoughts? When was the', 'last time I thought about', 'something differently that', "I'm usually rigid about????", 'Movie choices? Life choices?', 'Relationship choices? Which', 'of these can I change, or', 'illuminate or destroy???'] } }
       ] }
   ];
 
@@ -65,6 +74,8 @@
     p1: { w: 768, h: 512, card: [200, 4, 440, 616], img: 'hands/p1.webp' },
     p2: { w: 768, h: 512, card: [200, 4, 440, 616], img: 'hands/p2.webp' },
     p3: { w: 768, h: 512, card: [200, 4, 440, 616], img: 'hands/p3.webp' },
+    pl: { w: 625, h: 625, card: [130, 25, 400, 560] },
+    p4b: { w: 968, h: 712, card: [250, 4, 440, 616], img: 'hands/p4.webp', imgx: 200, imgy: 200, iw: 768, anchor: [307, 554] },
     p4: { w: 968, h: 512, card: [250, 4, 440, 616], img: 'hands/p4.webp', imgx: 200, iw: 768, anchor: [307, 354] }
   };
 
@@ -83,14 +94,14 @@
       var parts = ln.split(' ');
       html += '<p>' + parts.map(function (w, k) {
         var i = wi++, cls = 'w', inner;
-        var hidden = (show && !show[i] && !(chars && chars[i])) || hide[i], HC = rd.ghost ? 'ghost' : 'hid';
+        var hidden = (show && !show[i] && !(chars && chars[i])) || hide[i], HC = (rd.ghost && !(rd.blank && rd.blank.indexOf(i) > -1)) ? 'ghost' : 'hid';
         if (chars && !chars[i] && rd.chars) hidden = true;
         if (chars && chars[i]) {
           inner = w.split('').map(function (c, ci) {
             var on = chars[i].indexOf(ci) > -1;
             return '<span class="c' + (on ? '' : ' ' + HC) + '">' + (on && rd.bold ? '<b>' + esc(c) + '</b>' : esc(c)) + '</span>';
           }).join('');
-        } else inner = esc(w);
+        } else inner = (rd.boldw && rd.boldw.indexOf(i) > -1) ? '<b>' + esc(w) + '</b>' : esc(w);
         return '<span class="' + cls + (hidden ? ' ' + HC : '') + '" data-i="' + i + '">' + inner + '</span>' + (k < parts.length - 1 ? ' ' : '');
       }).join('') + '</p>';
     });
@@ -214,7 +225,7 @@
       }
     });
     (rd.notes || []).forEach(function (n) {
-      notes += '<div class="note' + (n.mk ? (n.mk === 2 ? ' mk2' : ' mk') : '') + '" style="left:' + n.x + 'px;top:' + n.y + 'px;width:' + n.w + 'px;font-size:' + n.s + 'px;' + (n.lh ? 'line-height:' + n.lh + ';' : '') + 'transform:rotate(' + (n.r || 0) + 'deg)">' + esc(n.t) + '</div>';
+      notes += '<div class="note' + (n.mk ? (n.mk === 2 ? ' mk2' : ' mk') : '') + (n.qm ? ' qm' : '') + '" style="left:' + n.x + 'px;top:' + n.y + 'px;width:' + n.w + 'px;font-size:' + n.s + 'px;' + (n.lh ? 'line-height:' + n.lh + ';' : '') + 'transform:rotate(' + (n.r || 0) + 'deg)">' + esc(n.t) + '</div>';
     });
     el.insertAdjacentHTML('beforeend', '<svg class="ov" viewBox="0 0 250 350">' + ov + '</svg>' + notes);
     return el;
@@ -244,7 +255,7 @@
     if (!T.img) return outer.appendChild(inn), outer;
     var img = new Image();
     img.className = 'thand'; img.alt = ''; img.src = T.img; img.width = T.iw || T.w; img.height = T.h;
-    img.style.left = (T.imgx || 0) + 'px'; img.style.top = '0px';
+    img.style.left = (T.imgx || 0) + 'px'; img.style.top = (T.imgy || 0) + 'px';
     inn.appendChild(img);
     outer.appendChild(inn);
     return outer;

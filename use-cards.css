@@ -83,3 +83,5 @@
 .uc .note.ink { color: #27419c; }
 
 .uc.toptext .pr { align-items: flex-start; padding-top: 33px; }
+
+.uc .note.qm { font-family: Caveat, cursive; font-weight: 600; color: #1d1d1d; line-height: 1; }
