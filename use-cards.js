@@ -306,7 +306,7 @@
     open = v; readEl.classList.toggle('open', v);
     baseSlot.setAttribute('aria-expanded', v ? 'true' : 'false');
     nextBtn.hidden = !v;
-    capEl.textContent = v ? 'Poetry invites creativity' : 'Click the card';
+    capEl.textContent = 'Poetry invites creativity';
   }
   function go(step) {
     if (busy) return; busy = true;
