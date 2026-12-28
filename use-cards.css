@@ -76,3 +76,5 @@
     .use-read { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 40px 22px 4px; gap: 2.4rem; min-height: 0; -webkit-overflow-scrolling: touch; }
     .rd-slot { --k: .9; scroll-snap-align: center; flex: 0 0 auto; }
 }
+
+.uc.nolab .lab { visibility: hidden; }

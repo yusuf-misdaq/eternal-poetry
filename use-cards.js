@@ -16,15 +16,14 @@
         { tile: 'z3', chars: { 2: [1], 4: [3], 7: [4, 5, 6] }, bold: true, ghost: true,
           notes: [{ x: 138, y: 256, w: 104, s: 19, r: -3, t: 'admit what?\nto who?' }] }
       ] },
-    { n: 68, pt: 'mmm, healing!', lines: ['Come now,', 'have of my', 'healing blood.'],
+    { n: 68, pt: 'mmm, healing!', fs: 17, lines: ['Come now, have of my', 'healing blood.'],
       reads: [
-        { marks: [{ t: 'ul', a: 5, b: 6 }],
-          notes: [{ x: 22, y: 226, w: 206, s: 16.5, r: -1, lh: 1.02, t: 'Healing blood =\n"my family?"\n"mum?"\n"my unborn child/ren?"\n"my gifts? what r my gifts??"' }] },
-        { hide: [2, 3, 4], hands: [{ n: 1, fw: 21, tip: [2, 'l', -3, 0] }] },
-        { hide: [0, 1, 3, 4, 5], hands: [
-            { n: 1, fw: 18, tip: [1, 'r', -2, 0], rot: 125 },
-            { n: 1, fw: 18, tip: [4, 'r', -16, 0], rot: 140 }] },
-        { notes: [{ x: 22, y: 228, w: 206, s: 17, r: -1, lh: 1.02, t: 'who is talking to who? Is someone asking me this, who could that be? What are they really saying? Or should I be saying this to someone?' }] }
+        { tile: 'y1', marks: [{ t: 'hl', a: 5, b: 6 }],
+          notes: [{ x: 24, y: 212, w: 214, s: 18.5, r: -5, lh: 1.06, t: 'Healing blood =\n"my family?"\n"mum?"\n"my unborn child/ren?"\n"my gifts? what r my gifts??"' }] },
+        { tile: 'y2', hide: [2, 3, 4] },
+        { tile: 'y3', show: [2, 6], nolab: true },
+        { tile: 'y4',
+          notes: [{ x: 22, y: 212, w: 212, s: 17.5, r: -4, lh: 1.04, t: 'who is talking to who? Is someone asking me this, who could that be? What are they really saying? Or should I be saying this to someone?' }] }
       ] },
     { n: 124, pt: 'Integrity', lines: ['Fall back into me.', 'Take your root', 'within me and stay', 'there blooming.'],
       reads: [
@@ -76,7 +75,11 @@
   var TILES = {
     z1: { w: 597, h: 640, card: [48, 43, 365, 557], img: 'hands/t1.webp', anchor: [78, 322] },
     z2: { w: 585, h: 631, card: [45, 15, 385, 549], img: 'hands/t2.webp', anchor: [433, 243] },
-    z3: { w: 562, h: 631, card: [0, 12, 365, 548], img: 'hands/t3.webp' }
+    z3: { w: 562, h: 631, card: [0, 12, 365, 548], img: 'hands/t3.webp' },
+    y1: { w: 625, h: 625, card: [138, 30, 392, 558] },
+    y2: { w: 629, h: 625, card: [95, 30, 392, 558], img: 'hands/h68a.webp', anchor: [262, 292] },
+    y3: { w: 625, h: 629, card: [-3, 20, 392, 558], img: 'hands/h68b.webp', anchor: [172, 230] },
+    y4: { w: 629, h: 629, card: [93, 25, 402, 568] }
   };
 
   // ---- helpers ----
@@ -169,7 +172,7 @@
   // build one card element (scale 1 space)
   function buildCard(def, rd, rects) {
     var el = document.createElement('div');
-    el.className = 'uc';
+    el.className = 'uc' + (rd.nolab ? ' nolab' : '');
     el.innerHTML = '<div class="lab">Eternal Poetry</div><div class="pr"><div class="tx"' + txStyle(def) + '>' + cardHTML(def, rd) + '</div></div><div class="pt">' + esc(def.pt) + '</div>';
     var ov = '', notes = '';
     function P(w, side, dx, dy) {
@@ -198,7 +201,9 @@
     (rd.marks || []).forEach(function (m) {
       var a = rects[m.a], b = rects[m.b], col = m.red ? RED : PENCIL;
       seed = 3 + m.a;
-      if (m.t === 'ul') {
+      if (m.t === 'hl') {
+        ov += '<path d="' + wob(a.l - 3, b.r + 4, a.b + 3, 1.6) + '" fill="none" stroke="#2f93e6" stroke-width="5.5" stroke-linecap="round" opacity=".92" transform="rotate(-1.2 ' + ((a.l + b.r) / 2) + ' ' + (a.b + 3) + ')"/>';
+      } else if (m.t === 'ul') {
         ov += '<path d="' + wob(a.l - 2, b.r + 3, a.b + 1, 2.2) + '" fill="none" stroke="' + col + '" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>';
         ov += '<path d="' + wob(a.l + 4, b.r - 6, a.b + 4.5, 2.2) + '" fill="none" stroke="' + col + '" stroke-width="1.2" stroke-linecap="round" opacity=".75"/>';
       } else if (m.t === 'strike') {
@@ -231,10 +236,13 @@
     var cLeft = T.card[0], cTop = T.card[1] + (T.card[3] - 350 * kc) / 2;
     var Pt = null;
     if (rd.tile === 'z1') { var wl = rects[3]; Pt = [wl.l - 2, wl.cy + 6]; }
+    else if (rd.tile === 'y2') { var hv = rects[2]; Pt = [hv.l + 12, hv.cy]; }
+    else if (rd.tile === 'y3') { var hv3 = rects[2]; Pt = [(hv3.l + hv3.r) / 2, hv3.cy]; }
     else if (rd.tile === 'z2' && card._tipEnd) Pt = [card._tipEnd.x + 2, card._tipEnd.y];
     if (Pt) { cLeft = T.anchor[0] - Pt[0] * kc; cTop = T.anchor[1] - Pt[1] * kc; }
     card.style.left = cLeft + 'px'; card.style.top = cTop + 'px'; card.style.transform = 'scale(' + kc + ')';
     inn.appendChild(card);
+    if (!T.img) return outer.appendChild(inn), outer;
     var img = new Image();
     img.className = 'thand'; img.alt = ''; img.src = T.img; img.width = T.w; img.height = T.h;
     img.style.left = '0px'; img.style.top = '0px';
@@ -271,7 +279,9 @@
     readEl.innerHTML = '';
     var rots = [-1.6, 1.2, -0.8, 1.6];
     var cw = readEl.clientWidth || 700, narrow = window.innerWidth <= 900;
-    var ts = narrow ? Math.min(0.56, (window.innerWidth - 70) / 597) : Math.min(0.56, (cw - 46) / 1182);
+    var tw = def.reads.filter(function (r) { return r.tile; }).map(function (r) { return TILES[r.tile].w; }).sort(function (a, b) { return b - a; });
+    var pairW = (tw[0] || 600) + (tw[1] || tw[0] || 600);
+    var ts = narrow ? Math.min(0.56, (window.innerWidth - 70) / (tw[0] || 600)) : Math.min(0.56, (cw - 46) / pairW);
     var panelW = root.clientWidth || 1100;
     def.reads.forEach(function (rd, i) {
       var slot = document.createElement('div');
