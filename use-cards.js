@@ -33,34 +33,6 @@
         { tile: 'w2', show: [0, 1, 6, 11], ghost: true },
         { tile: 'w3', show: [4, 10], ghost: true,
           notes: [{ x: 22, y: 232, w: 210, s: 16.5, r: -3, lh: 1.0, t: "take what, stay where? can you take/receive while u r staying still? what is it that you can take/get/receive while staying still that you can't take any other way?" }] }
-      ] },
-    { n: 'x1', pt: 'Untitled (Say nothing)', lines: ['Say nothing.', 'Nothing needs anything.', 'Be the droplet.', 'Drop everything.'],
-      reads: [
-        { show: [5, 6, 7], hands: [
-            { n: 2, fw: 25, tip: [0, 'l', -3, 'line', 2] },
-            { n: 1, fw: 25, tip: [8, 'l', -3, 0] }],
-          marks: [{ t: 'circle', a: 7, b: 7 }],
-          notes: [{ x: 22, y: 244, w: 206, s: 20, r: -1, t: 'what is a droplet\nwhen it is alone?' }] },
-        { show: [0, 1, 8, 9], hands: [{ n: 2, fw: 25, tip: [2, 'l', -3, 'line', 5] }],
-          notes: [{ x: 22, y: 246, w: 206, s: 21, r: -1, t: 'say nothing =\ndrop everything?' }] },
-        { marks: [{ t: 'strike', a: 2, b: 4 }],
-          notes: [{ x: 22, y: 240, w: 206, s: 18, r: -1, lh: 1.02, t: 'when did I last say nothing and nothing happened? what did I think would?' }] }
-      ] },
-    { n: 'x2', pt: 'Blind eye', lines: ['Hold onto lint.', "Maybe there's hope", 'inside this dust.'],
-      reads: [
-        { show: [5, 8], hands: [
-            { n: 1, fw: 21, tip: [0, 'l', -3, 0] },
-            { n: 1, fw: 21, tip: [4, 'r', 3, 0], flip: 1 },
-            { n: 1, fw: 21, tip: [7, 'r', 3, 0], flip: 1 }],
-          notes: [{ x: 22, y: 236, w: 206, s: 22, r: -2, t: 'what is my dust?' }] },
-        { marks: [{ t: 'circle', a: 0, b: 2, red: 1 }],
-          notes: [{ x: 22, y: 40, w: 210, s: 18, r: -3, mk: 1, t: 'WHAT AM I HOLDING?' },
-                  { x: 22, y: 236, w: 206, s: 18, r: -1, lh: 1.02, t: "the dryer. grandma's coat pocket. things nobody keeps. what do I keep?" }] },
-        { show: [0, 5], hands: [
-            { n: 1, fw: 21, tip: [1, 'l', -3, 0] },
-            { n: 1, fw: 21, tip: [4, 'r', 3, 0], flip: 1 },
-            { n: 1, fw: 21, tip: [6, 'l', -3, 0] }],
-          notes: [{ x: 22, y: 240, w: 206, s: 21, r: -1, t: 'can u hold hope??\nlike a thing. in a hand.' }] }
       ] }
   ];
 
