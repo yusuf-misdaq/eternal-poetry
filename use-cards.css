@@ -79,3 +79,7 @@
 }
 
 .uc.nolab .lab { visibility: hidden; }
+
+.uc .note.ink { color: #27419c; }
+
+.uc.toptext .pr { align-items: flex-start; padding-top: 33px; }

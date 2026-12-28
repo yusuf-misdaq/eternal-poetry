@@ -34,6 +34,20 @@
         { tile: 'w3', show: [4, 10], ghost: true,
           notes: [{ x: 22, y: 232, w: 210, s: 16.5, r: -3, lh: 1.0, t: "take what, stay where? can you take/receive while u r staying still? what is it that you can take/get/receive while staying still that you can't take any other way?" }] }
       ] }
+    ,{ n: 'x1', pt: 'Untitled (Say nothing)', fs: 14.5, lh: 31, top: 1, lines: ['Say nothing.', 'Nothing needs anything.', 'Be the droplet.', 'Drop everything.'],
+      reads: [
+        { tile: 'p1', show: [0, 1, 2, 3, 4], ghost: true, ptf: function (r) { return [r[5].l - 4, r[5].cy]; }, anchor: [135, 222] },
+        { tile: 'p2', show: [0, 1], ghost: true, ptf: function (r) { return [r[2].l - 4, r[2].cy]; }, anchor: [125, 212] },
+        { tile: 'p4', marks: [{ t: 'strike', a: 2, b: 4, ink: 1 }],
+          pen: { x: 24, y: 214, s: 19, lh: 1.05, lines: ['when did I last say nothing', 'and nothing happened?'] } }
+      ] },
+    { n: 'x2', pt: 'Blind eye', fs: 14.5, lh: 31, top: 1, lines: ['Hold onto lint.', "Maybe there's hope", 'inside this dust.'],
+      reads: [
+        { tile: 'p3', show: [5, 8], ghost: true, ptf: function (r) { return [(r[5].l + r[5].r) / 2, r[5].cy]; }, anchor: [395, 335] },
+        { tile: 'p4', marks: [{ t: 'circle', a: 0, b: 2, ink: 1 }],
+          pen: { x: 24, y: 186, s: 20, lh: 1.05, lines: ['what am I holding?', 'my pocket. my fist.'] } },
+        { tile: 'p1', show: [0, 1, 2], ghost: true, ptf: function (r) { return [r[3].l - 4, r[3].cy]; }, anchor: [135, 218] }
+      ] }
   ];
 
   // photo tiles: mock-up coordinates (tile-local px); card box inside the tile; hand cut-out
@@ -47,7 +61,11 @@
     y4: { w: 629, h: 629, card: [93, 25, 402, 568] },
     w1: { w: 625, h: 625, card: [125, 25, 405, 570], img: 'hands/h124a.webp', anchor: [150, 298] },
     w2: { w: 629, h: 625, card: [102, 22, 408, 573], img: 'hands/h124b.webp', anchor: [247, 274] },
-    w3: { w: 625, h: 629, card: [122, 23, 430, 570] }
+    w3: { w: 625, h: 629, card: [122, 23, 430, 570] },
+    p1: { w: 768, h: 512, card: [200, 4, 440, 616], img: 'hands/p1.webp' },
+    p2: { w: 768, h: 512, card: [200, 4, 440, 616], img: 'hands/p2.webp' },
+    p3: { w: 768, h: 512, card: [200, 4, 440, 616], img: 'hands/p3.webp' },
+    p4: { w: 968, h: 512, card: [250, 4, 440, 616], img: 'hands/p4.webp', imgx: 200, iw: 768, anchor: [307, 354] }
   };
 
   // ---- helpers ----
@@ -140,7 +158,7 @@
   // build one card element (scale 1 space)
   function buildCard(def, rd, rects) {
     var el = document.createElement('div');
-    el.className = 'uc' + (rd.nolab ? ' nolab' : '');
+    el.className = 'uc' + (rd.nolab ? ' nolab' : '') + (def.top ? ' toptext' : '');
     el.innerHTML = '<div class="lab">Eternal Poetry</div><div class="pr"><div class="tx"' + txStyle(def) + '>' + cardHTML(def, rd) + '</div></div><div class="pt">' + esc(def.pt) + '</div>';
     var ov = '', notes = '';
     function P(w, side, dx, dy) {
@@ -167,8 +185,16 @@
       ov += sq2.svg; el._tipEnd = { x: sq2.endX, y: rq.cy + 2 };
     }
     if (rd.svg) ov += rd.svg;
+    if (rd.pen) {
+      var pn = rd.pen, cv = document.createElement('canvas').getContext('2d');
+      cv.font = '400 ' + pn.s + 'px Caveat';
+      var lastW = cv.measureText(pn.lines[pn.lines.length - 1]).width, lhp = pn.s * pn.lh, rr = (pn.r || -2) * Math.PI / 180;
+      var vx = lastW + 3, vy = (pn.lines.length - 0.5) * lhp;
+      el._pen = [pn.x + vx * Math.cos(rr) - vy * Math.sin(rr), pn.y + vx * Math.sin(rr) + vy * Math.cos(rr)];
+      notes += '<div class="note ink" style="left:' + pn.x + 'px;top:' + pn.y + 'px;width:230px;font-size:' + pn.s + 'px;line-height:' + pn.lh + ';white-space:pre;transform:rotate(' + (pn.r || -2) + 'deg)">' + esc(pn.lines.join('\n')) + '</div>';
+    }
     (rd.marks || []).forEach(function (m) {
-      var a = rects[m.a], b = rects[m.b], col = m.red ? RED : PENCIL;
+      var a = rects[m.a], b = rects[m.b], col = m.red ? RED : (m.ink ? '#27419c' : PENCIL);
       seed = 3 + m.a;
       if (m.t === 'hl') {
         ov += '<path d="' + wob(a.l - 3, b.r + 4, a.b + 3, 1.6) + '" fill="none" stroke="#2f93e6" stroke-width="5.5" stroke-linecap="round" opacity=".92" transform="rotate(-1.2 ' + ((a.l + b.r) / 2) + ' ' + (a.b + 3) + ')"/>';
@@ -204,6 +230,8 @@
     var card = buildCard(def, rd, rects);
     var cLeft = T.card[0], cTop = T.card[1] + (T.card[3] - 350 * kc) / 2;
     var Pt = null;
+    if (rd.ptf) { Pt = rd.ptf(rects); T = Object.assign({}, T, { anchor: rd.anchor || T.anchor }); }
+    if (rd.pen) Pt = card._pen;
     if (rd.tile === 'z1') { var wl = rects[3]; Pt = [wl.l - 2, wl.cy + 6]; }
     else if (rd.tile === 'w1') Pt = [rects[0].l - 2, rects[0].cy];
     else if (rd.tile === 'w2') Pt = [rects[2].l + 5, rects[0].cy];
@@ -215,8 +243,8 @@
     inn.appendChild(card);
     if (!T.img) return outer.appendChild(inn), outer;
     var img = new Image();
-    img.className = 'thand'; img.alt = ''; img.src = T.img; img.width = T.w; img.height = T.h;
-    img.style.left = '0px'; img.style.top = '0px';
+    img.className = 'thand'; img.alt = ''; img.src = T.img; img.width = T.iw || T.w; img.height = T.h;
+    img.style.left = (T.imgx || 0) + 'px'; img.style.top = '0px';
     inn.appendChild(img);
     outer.appendChild(inn);
     return outer;
@@ -225,7 +253,7 @@
   function measure(def) {
     var tmp = document.createElement('div');
     tmp.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden';
-    var c = document.createElement('div'); c.className = 'uc';
+    var c = document.createElement('div'); c.className = 'uc' + (def.top ? ' toptext' : '');
     c.innerHTML = '<div class="lab">Eternal Poetry</div><div class="pr"><div class="tx"' + txStyle(def) + '>' + cardHTML(def, {}) + '</div></div><div class="pt">' + esc(def.pt) + '</div>';
     tmp.appendChild(c); document.body.appendChild(tmp);
     var cr = c.getBoundingClientRect(), out = [];
@@ -253,6 +281,7 @@
     var tw = def.reads.filter(function (r) { return r.tile; }).map(function (r) { return TILES[r.tile].w; }).sort(function (a, b) { return b - a; });
     var pairW = (tw[0] || 600) + (tw[1] || tw[0] || 600);
     var ts = narrow ? Math.min(0.56, (window.innerWidth - 70) / (tw[0] || 600)) : Math.min(0.56, (cw - 46) / pairW);
+    if (!narrow && (tw[0] || 0) > 700) ts = Math.min(0.5, (cw - 10) / tw[0]);
     var panelW = root.clientWidth || 1100;
     def.reads.forEach(function (rd, i) {
       var slot = document.createElement('div');
