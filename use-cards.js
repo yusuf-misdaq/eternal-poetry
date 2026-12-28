@@ -9,6 +9,22 @@
 
   // ---- card data (lines as laid out on the card; words are numbered across lines) ----
   var CARDS = [
+    { n: 124, pt: 'Integrity', fs: 12.6, lh: 33, lines: ['Fall back into me. Take your', 'root within me and stay', 'there blooming.'],
+      reads: [
+        { tile: 'w1', show: [11, 12], ghost: true,
+          svg: '<path d="M16,66 C50,62 90,57 134,50" fill="none" stroke="#d9344a" stroke-width="2.4" stroke-linecap="round"/>',
+          notes: [{ x: 16, y: 38, w: 230, s: 21, r: -5, mk: 2, t: 'WHERE IS HERE?' }, { x: 26, y: 76, w: 200, s: 18, r: -2, lh: 1.0, t: 'where do I bloom?' }] },
+        { tile: 'w2', show: [0, 1, 6, 11], ghost: true },
+        { tile: 'w3', show: [4, 10], ghost: true,
+          notes: [{ x: 22, y: 232, w: 210, s: 16.5, r: -3, lh: 1.0, t: "take what, stay where? can you take/receive while u r staying still? what is it that you can take/get/receive while staying still that you can't take any other way?" }] }
+      ] },
+    { n: 133, pt: 'Twenty three', fs: 15, lh: 28, top: 1, lines: ['Blaze the sidewalks.', 'Change the path.', 'Revivify thought.'],
+      reads: [
+        { tile: 'pl', marks: [{ t: 'ul', a: 2, b: 2 }, { t: 'ul', a: 6, b: 6 }],
+          notes: [{ x: 22, y: 162, w: 214, s: 19, r: -2, lh: 1.06, t: '"Revivify"?? = Refresh,\nrevamp, re-jig...' }, { x: 22, y: 212, w: 214, s: 19, r: -2, lh: 1.06, t: '"Sidewalk"? = A small place\nbeside machines made for\nhuman beings to walk/exist.' }] },
+        { tile: 'p4b', marks: [{ t: 'circle', a: 0, b: 0, ink: 1 }],
+          pen: { x: 22, y: 160, s: 12.8, lh: 1.0, lines: ['"Blaze"? illuminate or', 'destroy? Or "change..."', '', 'WHEN WAS THE LAST TIME I', 'TOOK A DIFFERENT ROUTE?', 'And thoughts? When was the', 'last time I thought about', 'something differently that', "I'm usually rigid about????", 'Movie choices? Life choices?', 'Relationship choices? Which', 'of these can I change, or', 'illuminate or destroy???'] } }
+      ] },
     { n: 40, pt: 'Parade Perplex', fs: 13.2, lh: 23, lines: ['Craft a pattern', 'from randomness. (parsings', 'and delimiters applied', 'haphazardly)'],
       reads: [
         { tile: 'z1', show: [0, 9] },
@@ -25,16 +41,7 @@
         { tile: 'y4',
           notes: [{ x: 22, y: 212, w: 212, s: 17.5, r: -4, lh: 1.04, t: 'who is talking to who? Is someone asking me this, who could that be? What are they really saying? Or should I be saying this to someone?' }] }
       ] },
-    { n: 124, pt: 'Integrity', fs: 12.6, lh: 33, lines: ['Fall back into me. Take your', 'root within me and stay', 'there blooming.'],
-      reads: [
-        { tile: 'w1', show: [11, 12], ghost: true,
-          svg: '<path d="M16,66 C50,62 90,57 134,50" fill="none" stroke="#d9344a" stroke-width="2.4" stroke-linecap="round"/>',
-          notes: [{ x: 16, y: 38, w: 230, s: 21, r: -5, mk: 2, t: 'WHERE IS HERE?' }, { x: 26, y: 76, w: 200, s: 18, r: -2, lh: 1.0, t: 'where do I bloom?' }] },
-        { tile: 'w2', show: [0, 1, 6, 11], ghost: true },
-        { tile: 'w3', show: [4, 10], ghost: true,
-          notes: [{ x: 22, y: 232, w: 210, s: 16.5, r: -3, lh: 1.0, t: "take what, stay where? can you take/receive while u r staying still? what is it that you can take/get/receive while staying still that you can't take any other way?" }] }
-      ] }
-    ,{ n: 13, pt: 'Waking Up', fs: 13.2, lh: 31, top: 1, lines: ['Believe in what barely seems', 'possible. Let your life', 'lean toward it.'],
+    { n: 13, pt: 'Waking Up', fs: 13.2, lh: 31, top: 1, lines: ['Believe in what barely seems', 'possible. Let your life', 'lean toward it.'],
       reads: [
         { tile: 'p1', show: [9, 10], blank: [11], ghost: true, ptf: function (r) { return [r[0].l - 4, r[0].cy]; }, anchor: [135, 257],
           notes: [
@@ -49,13 +56,6 @@
         { tile: 'pl', notes: [{ x: 22, y: 118, w: 214, s: 19, r: -2, lh: 1.08, t: 'What about Jim?\nI hate Jim so much.\nHow do I cooperate with Jim?\nWhat constitutes "cooperation?"' }] },
         { tile: 'p4b', show: [0], boldw: [0], ghost: true,
           pen: { x: 22, y: 100, s: 14.5, lh: 1.02, lines: ['operating together ...', "Operate = 'go about my", "day-to-day business?'", "Or 'go about my private affairs'", '', 'Can I bring any other people', 'into my day to day business?', 'Who? What would that help?', '', '....CO-OPERATE, RUN TOGETHER...', 'BUT SHOULD I GO SOLO????'] } }
-      ] },
-    { n: 133, pt: 'Twenty three', fs: 15, lh: 28, top: 1, lines: ['Blaze the sidewalks.', 'Change the path.', 'Revivify thought.'],
-      reads: [
-        { tile: 'pl', marks: [{ t: 'ul', a: 2, b: 2 }, { t: 'ul', a: 6, b: 6 }],
-          notes: [{ x: 22, y: 162, w: 214, s: 19, r: -2, lh: 1.06, t: '"Revivify"?? = Refresh,\nrevamp, re-jig...' }, { x: 22, y: 212, w: 214, s: 19, r: -2, lh: 1.06, t: '"Sidewalk"? = A small place\nbeside machines made for\nhuman beings to walk/exist.' }] },
-        { tile: 'p4b', marks: [{ t: 'circle', a: 0, b: 0, ink: 1 }],
-          pen: { x: 22, y: 160, s: 12.8, lh: 1.0, lines: ['"Blaze"? illuminate or', 'destroy? Or "change..."', '', 'WHEN WAS THE LAST TIME I', 'TOOK A DIFFERENT ROUTE?', 'And thoughts? When was the', 'last time I thought about', 'something differently that', "I'm usually rigid about????", 'Movie choices? Life choices?', 'Relationship choices? Which', 'of these can I change, or', 'illuminate or destroy???'] } }
       ] }
   ];
 
@@ -306,7 +306,7 @@
     open = v; readEl.classList.toggle('open', v);
     baseSlot.setAttribute('aria-expanded', v ? 'true' : 'false');
     nextBtn.hidden = !v;
-    capEl.textContent = v ? 'Same card, read differently' : 'Click the card';
+    capEl.textContent = v ? 'Poetry invites creativity' : 'Click the card';
   }
   function go(step) {
     if (busy) return; busy = true;
